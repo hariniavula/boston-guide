@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "place.schema.json",
+  "title": "Place",
+  "description": "One place in the guide. Category, theme, area and source-kind values are checked against data/taxonomy.json by scripts/validate.py.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id", "name", "category", "tags", "themes", "area", "town", "address", "lat", "lng",
+    "nearest_transit", "price_level", "price_notes", "is_free", "hours_text", "website",
+    "description", "tips", "sources", "status", "confidence", "last_verified", "notes_internal"
+  ],
+  "$defs": {
+    "date": {"type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+    "nullable_text": {"type": ["string", "null"], "minLength": 1},
+    "slug": {"type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"}
+  },
+  "properties": {
+    "id": {"$ref": "#/$defs/slug"},
+    "name": {"type": "string", "minLength": 1},
+    "category": {"type": "string"},
+    "tags": {"type": "array", "items": {"$ref": "#/$defs/slug"}, "uniqueItems": true},
+    "themes": {"type": "array", "items": {"type": "string"}, "uniqueItems": true},
+    "area": {"type": "string"},
+    "town": {"type": "string", "minLength": 1},
+    "address": {"$ref": "#/$defs/nullable_text"},
+    "lat": {"type": ["number", "null"]},
+    "lng": {"type": ["number", "null"]},
+    "nearest_transit": {"$ref": "#/$defs/nullable_text"},
+    "price_level": {"type": ["integer", "null"], "minimum": 0, "maximum": 4},
+    "price_notes": {"$ref": "#/$defs/nullable_text"},
+    "is_free": {"type": ["boolean", "null"]},
+    "hours_text": {"$ref": "#/$defs/nullable_text"},
+    "website": {"type": ["string", "null"], "pattern": "^https?://"},
+    "description": {"type": ["string", "null"]},
+    "tips": {"type": "array", "items": {"type": "string", "minLength": 1}},
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "kind", "accessed"],
+        "properties": {
+          "url": {"type": "string", "pattern": "^https?://"},
+          "kind": {"type": "string"},
+          "accessed": {"$ref": "#/$defs/date"}
+        }
+      }
+    },
+    "status": {"enum": ["active", "temporarily-closed", "permanently-closed", "unverified"]},
+    "confidence": {"enum": ["high", "medium", "low"]},
+    "last_verified": {"oneOf": [{"$ref": "#/$defs/date"}, {"type": "null"}]},
+    "notes_internal": {"type": ["string", "null"]},
+    "start_date": {"$ref": "#/$defs/date"},
+    "end_date": {"$ref": "#/$defs/date"},
+    "recurrence": {"type": "string"}
+  }
+}
