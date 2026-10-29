@@ -42,6 +42,12 @@ data_lock = threading.Lock()  # one writer at a time for every file in data/
 
 class Handler(SimpleHTTPRequestHandler):
     # ---------- helpers ----------
+    def end_headers(self) -> None:
+        # Make browsers re-check page files so edits show up without a hard refresh
+        if getattr(self, "static_file", False):
+            self.send_header("Cache-Control", "no-cache")
+        super().end_headers()
+
     def send_json(self, status: int, data, cookie: str | None = None) -> None:
         body = json.dumps(data).encode()
         self.send_response(status)
@@ -104,6 +110,7 @@ class Handler(SimpleHTTPRequestHandler):
         elif UPLOAD_RE.match(path):
             self.send_upload(UPLOAD_RE.match(path))
         else:
+            self.static_file = True
             super().do_GET()
 
     def send_upload(self, match) -> None:
