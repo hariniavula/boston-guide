@@ -22,7 +22,7 @@ customers reserve it and pick it up in the store's pickup window, paying at the 
   → get a 5-letter pickup code under "My pickups" → can cancel (items go back on sale).
 - Code: `market.py` (stores/deals/orders, all checks), routes in server.py, `public/index.html` + `app.js`.
 - Data (gitignored, created on first use): `data/stores.json`, `data/deals.json`, `data/orders.json`.
-- `python3 seed_demo.py` adds 12 demo stores (names end in "(demo)") with today's deals and owner logins
+- `python3 seed_demo.py` adds 12 demo stores (no "(demo)" in names, by request) with today's deals and owner logins
   `demo_1`…`demo_12` (test password in that file). Ten are fictional; Farmer Horse Coffee and Stop & Shop
   Mission Hill are real stores added at the user's request, labelled as demo listings that haven't joined.
   Never list real businesses as if they joined.

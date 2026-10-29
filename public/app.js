@@ -67,6 +67,14 @@ function clock(hhmm) {
 }
 const window_ = (x) => `${clock(x.pickup_start)}–${clock(x.pickup_end)}`;
 
+// Compact versions for cards: "3–5 PM", "8:30–10 PM", "$14"
+function shortWindow(x) {
+  const part = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return [`${(h % 12) || 12}${m ? `:${String(m).padStart(2, "0")}` : ""}`, h < 12 ? "AM" : "PM"]; };
+  const [a, am] = part(x.pickup_start), [b, bm] = part(x.pickup_end);
+  return am === bm ? `${a}–${b} ${bm}` : `${a} ${am}–${b} ${bm}`;
+}
+const shortMoney = (n) => Number(n) % 1 ? money(n) : `$${Number(n)}`;
+
 // A little urgency: "Pickup open · 25 min left" or "Opens in 1 hr 10 min"
 function countdown(d) {
   const now = new Date(), mins = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
@@ -116,20 +124,20 @@ function reserveButton(d) {
 function dealCard(d) {
   const s = storeById(d.store_id);
   const clockNote = countdown(d);
-  const left = d.quantity === 1 ? "Only 1 left!" : d.quantity <= 2 ? `Only ${d.quantity} left` : `${d.quantity} left`;
+  // One short line under the name; only flag what's urgent (closing soon, almost gone)
+  const pickup = clockNote.hot ? `<span class="urgent">${esc(clockNote.text)}</span>` : esc(shortWindow(d));
+  const left = d.quantity <= 2 ? `<span class="urgent">Only ${d.quantity} left</span>` : `${d.quantity} left`;
   return `
     <li class="card deal" tabindex="0" data-store="${esc(s.id)}">
       ${thumb(d, s)}
       <div class="deal-body">
-        <div class="deal-price"><b>${money(d.price)}</b><s>${money(d.original_price)}</s><span class="off">−${percentOff(d)}%</span></div>
         <h3>${esc(d.name)}</h3>
-        <p class="meta"><span class="cat" style="color:${TYPE_COLORS[s.type]}">${esc(s.name)}</span> · ${esc(s.area)} · ${esc(label(s.type))}</p>
-        ${d.description ? `<p class="desc">${esc(d.description)}</p>` : ""}
+        <p class="meta">${esc(s.name)} · ${esc(s.area)}</p>
+        <p class="pickup-line">${pickup} · ${left}</p>
       </div>
-      <div class="card-foot">
-        <span class="pickup">Pickup ${esc(window_(d))}</span>
-        <span class="when${clockNote.hot ? " hot" : ""}">${esc(clockNote.text)}</span>
-        <span class="left${d.quantity <= 2 ? " low" : ""}">${left}</span>
+      <div class="deal-side">
+        <div class="price-row"><b>${money(d.price)}</b><s>${shortMoney(d.original_price)}</s></div>
+        <span class="off">−${percentOff(d)}%</span>
         ${reserveButton(d)}
       </div>
     </li>`;
@@ -328,7 +336,8 @@ function openReserve(dealId) {
   const s = storeById(reserving.store_id);
   $("reserve-title").textContent = reserving.name;
   $("reserve-info").innerHTML = `<b>${esc(s.name)}</b> · ${esc(s.address || s.area)}<br>
-    Pickup today ${esc(window_(reserving))} · ${money(reserving.price)} each (regular ${money(reserving.original_price)})`;
+    Pickup today ${esc(window_(reserving))} · ${money(reserving.price)} each (regular ${money(reserving.original_price)})
+    ${reserving.description ? `<span class="reserve-desc">${esc(reserving.description)}</span>` : ""}`;
   const most = Math.min(reserving.quantity, MAX_PER_ORDER);
   reserveForm.qty.innerHTML = Array.from({ length: most }, (_, i) => `<option>${i + 1}</option>`).join("");
   $("reserve-errors").textContent = "";
