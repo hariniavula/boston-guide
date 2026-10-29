@@ -134,11 +134,11 @@ function dealCard(d) {
         <h3>${esc(d.name)}</h3>
         <p class="meta">${esc(s.name)} · ${esc(s.area)}</p>
         <p class="pickup-line">${pickup} · ${left}</p>
+        ${reserveButton(d)}
       </div>
       <div class="deal-side">
         <div class="price-row"><b>${money(d.price)}</b><s>${shortMoney(d.original_price)}</s></div>
         <span class="off">−${percentOff(d)}%</span>
-        ${reserveButton(d)}
       </div>
     </li>`;
 }

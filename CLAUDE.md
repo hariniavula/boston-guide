@@ -22,10 +22,10 @@ customers reserve it and pick it up in the store's pickup window, paying at the 
   → get a 5-letter pickup code under "My pickups" → can cancel (items go back on sale).
 - Code: `market.py` (stores/deals/orders, all checks), routes in server.py, `public/index.html` + `app.js`.
 - Data (gitignored, created on first use): `data/stores.json`, `data/deals.json`, `data/orders.json`.
-- `python3 seed_demo.py` adds 12 demo stores (no "(demo)" in names, by request) with today's deals and owner logins
-  `demo_1`…`demo_12` (test password in that file). Ten are fictional; Farmer Horse Coffee and Stop & Shop
-  Mission Hill are real stores added at the user's request, labelled as demo listings that haven't joined.
-  Never list real businesses as if they joined.
+- `python3 seed_demo.py` adds 4 real stores as demo listings, chosen by the user (Farmer Horse Coffee,
+  Stop & Shop Mission Hill, Vester, Crispy Dough Pizzeria), with today's deals, item photos in public/img/,
+  and owner logins `demo_1`…`demo_4` (test password in that file). Each store's description says it hasn't
+  joined the app. Don't present real businesses as having joined.
 - The original city guide still works at `/guide.html` (`public/guide.js`), using places.json.
 
 ## Keep It Simple
@@ -163,7 +163,7 @@ server.py gets long), plus the dialog and profile markup in index.html and the l
   illustrations when there's no photo, pickup countdowns.
 - Owners get live updates: every 15 s the page checks /api/me; new reservations show a "New" tag in
   My store and a green alert (a popover, so it shows above the open dialog). Header count updates too.
-- Demo seed: 12 stores, 36 deals, including Farmer Horse Coffee walnut muffins (374 Mass Ave) and
-  Stop & Shop Mission Hill bananas (1620 Tremont St). server.py reads PORT from the environment (default 8000).
+- Demo seed: 4 real stores, 9 deals, with the user's photos (fictional stores removed 2026-10-29).
+  The user may send more stores to add. server.py reads PORT from the environment (default 8000).
 - The city guide (99 places) is at /guide.html (no header link now). Ideas next: favourite stores, pickup reminders, a weekly
   history for owners, letting the guide's food places invite owners to join.

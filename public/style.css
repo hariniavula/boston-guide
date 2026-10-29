@@ -128,7 +128,7 @@ nav span[hidden] { display: none; }
 main { flex: 1; display: flex; min-height: 0; }
 
 .list-wrap {
-  width: 420px;
+  width: 460px;
   overflow-y: auto;
   background: var(--surface);
   border-right: 1px solid var(--border);
@@ -393,14 +393,19 @@ dialog.wide { width: min(640px, 94vw); }
 #list { padding: 6px 14px 14px; display: grid; gap: 10px; }
 /* Deal card: picture | name, store, pickup | price + button */
 .card.deal {
-  display: grid; grid-template-columns: 72px 1fr auto; align-items: center; column-gap: 14px;
-  padding: 12px 14px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
+  display: grid; grid-template-columns: 112px 1fr auto; align-items: start; column-gap: 16px;
+  padding: 16px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface);
   transition: box-shadow 0.15s, border-color 0.15s;
 }
 .card.deal:hover, .card.deal:focus-visible { background: var(--surface); border-color: var(--border-strong); box-shadow: var(--shadow); }
-.card.deal .thumb { width: 72px; height: 72px; border-radius: 12px; }
+.card.deal .thumb { width: 112px; height: auto; min-height: 112px; align-self: stretch; border-radius: 14px; }
+/* Photo fills the box without changing its height (the text column sets the height) */
+.card.deal .thumb { position: relative; }
+.card.deal .thumb img { position: absolute; inset: 0; }
+.card.deal .thumb.emoji { font-size: 2.8rem; }
+.deal-body .btn { margin-top: 10px; }
 .deal-body { min-width: 0; }
-.card.deal h3 { margin: 0; font-size: 1rem; line-height: 1.3; }
+.card.deal h3 { margin: 2px 0 0; font-size: 1.08rem; line-height: 1.3; }
 .card.deal .meta { margin: 2px 0 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pickup-line { margin: 6px 0 0; font-size: 0.78rem; color: var(--ink-2); }
 .pickup-line .urgent { color: var(--brick); font-weight: 600; }
