@@ -1,7 +1,8 @@
 """End-of-day deals: stores, deals and pickup reservations (Python standard library only).
 
   data/stores.json   one store per owner account
-  data/deals.json    items an owner listed for pickup today (quantity counts down as people reserve)
+  data/deals.json    items an owner listed for pickup today or a later day (quantity counts down as
+                     people reserve)
   data/orders.json   reservations: a customer, a deal, how many, and a pickup code
 
 Customers pay at the store when they pick up, so there is no payment code here.
@@ -10,7 +11,7 @@ import base64
 import json
 import re
 import secrets
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 from validate import LAT_RANGE, LNG_RANGE, slugify
@@ -26,6 +27,7 @@ OLD_TYPES = {"cafe": "cafe-bakery", "bakery": "cafe-bakery"}  # merged on 2026-1
 TIME_RE = re.compile(r"^([01]\d|2[0-3]):[0-5]\d$")  # 24-hour "HH:MM"
 MAX_QUANTITY = 99
 MAX_PER_ORDER = 5
+MAX_DAYS_AHEAD = 6  # owners can list deals for today and up to a week out
 MAX_IMAGE_BYTES = 1_500_000  # the browser shrinks photos to ~800px JPEGs, well under this
 CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # no 0/O or 1/I mix-ups at the counter
 
@@ -72,8 +74,25 @@ def now_hhmm() -> str:
 
 
 def is_live(deal: dict) -> bool:
-    """Listed for today and the pickup window hasn't ended yet."""
-    return deal["pickup_date"] == date.today().isoformat() and now_hhmm() < deal["pickup_end"]
+    """The pickup window hasn't ended yet (later today, or on a future day)."""
+    today = date.today().isoformat()
+    return deal["pickup_date"] > today or (deal["pickup_date"] == today and now_hhmm() < deal["pickup_end"])
+
+
+def _check_date(value, errors: list) -> str | None:
+    """Pickup day as "YYYY-MM-DD": today up to MAX_DAYS_AHEAD days out. Missing means today."""
+    today = date.today()
+    if not value:
+        return today.isoformat()
+    try:
+        day = date.fromisoformat(str(value))
+    except ValueError:
+        errors.append("Pick a pickup day")
+        return None
+    if not today <= day <= today + timedelta(days=MAX_DAYS_AHEAD):
+        errors.append(f"Pickup day must be today or within the next {MAX_DAYS_AHEAD} days")
+        return None
+    return day.isoformat()
 
 
 def _check_window(start, end, errors: list) -> None:
@@ -174,7 +193,8 @@ def add_deal(deals: list, store: dict, body: dict) -> tuple[dict | None, list]:
     start = body.get("pickup_start") or store["pickup_start"]
     end = body.get("pickup_end") or store["pickup_end"]
     _check_window(start, end, errors)
-    if not errors and end <= now_hhmm():
+    pickup_date = _check_date(body.get("pickup_date"), errors)
+    if not errors and pickup_date == date.today().isoformat() and end <= now_hhmm():
         errors.append("That pickup window has already ended today")
     image, image_error = _decode_image(body.get("image"))
     if image_error:
@@ -197,7 +217,7 @@ def add_deal(deals: list, store: dict, body: dict) -> tuple[dict | None, list]:
         "quantity": quantity,  # how many are still available
         "original_price": original,
         "price": price,
-        "pickup_date": date.today().isoformat(),
+        "pickup_date": pickup_date,
         "pickup_start": start,
         "pickup_end": end,
         "image": image_url,  # or None
@@ -254,7 +274,7 @@ def cancel(deals: list, order: dict) -> None:
 # ---------- what the browser sees ----------
 
 def public_market(stores: list, deals: list) -> dict:
-    """All stores plus today's deals that still have items left."""
+    """All stores plus upcoming deals that still have items left."""
     return {"stores": stores, "deals": [d for d in deals if is_live(d) and d["quantity"] > 0]}
 
 
@@ -264,8 +284,8 @@ def owner_view(store: dict | None, deals: list, orders: list) -> dict:
     today = date.today().isoformat()
     return {
         "store": store,
-        "deals": [d for d in deals if d["store_id"] == store["id"] and d["pickup_date"] == today],
-        "orders": [o for o in orders if o["store_id"] == store["id"] and o["pickup_date"] == today],
+        "deals": [d for d in deals if d["store_id"] == store["id"] and d["pickup_date"] >= today],
+        "orders": [o for o in orders if o["store_id"] == store["id"] and o["pickup_date"] >= today],
     }
 
 

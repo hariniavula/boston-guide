@@ -15,7 +15,7 @@
 End-of-day deals (see market.py):
   GET    /api/market          stores + today's deals with items left          (anyone)
   POST   /api/store           create/update my store                          (owner)
-  POST   /api/deals           {name, quantity, original_price, price, ...}    (owner)
+  POST   /api/deals           {name, quantity, original_price, price, pickup_date, ...}  (owner)
   POST   /api/deals/<id>/end  stop selling a deal                             (owner of its store)
   POST   /api/orders          {deal_id, qty}  reserve for pickup              (customer)
   POST   /api/orders/<id>/cancel                                              (that customer or the store)

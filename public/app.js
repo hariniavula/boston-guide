@@ -1,4 +1,4 @@
-// Boston Last Call front end: today's end-of-day deals on a list + map, customer reservations,
+// Boston Last Call front end: upcoming end-of-day deals on a list + map, customer reservations,
 // and the store owner's dashboard (set up store, post deals, check off pickups).
 
 const STORE_TYPES = ["grocery", "cafe-bakery", "restaurant"];
@@ -11,8 +11,9 @@ const ITEM_EMOJI = [
   [/cannoli|pastr|danish|croissant/i, "🥐"], [/muffin|cupcake/i, "🧁"], [/donut|doughnut/i, "🍩"],
   [/cookie/i, "🍪"], [/cake|pie|tart/i, "🍰"], [/bread|loaf|bagel|sourdough|baguette/i, "🍞"],
   [/banana/i, "🍌"], [/apple/i, "🍎"], [/berr/i, "🫐"], [/produce|veg|salad|greens/i, "🥗"],
-  [/sushi/i, "🍣"], [/dumpling/i, "🥟"], [/noodle|ramen|lo mein/i, "🍜"], [/rice/i, "🍚"],
-  [/pizza/i, "🍕"], [/taco|burrito/i, "🌮"], [/sandwich|sub|wrap/i, "🥪"], [/soup|chowder/i, "🥣"],
+  [/skewer|kebab/i, "🍢"], [/flatbread|rou jia mo/i, "🫓"], [/sushi|kimbap|maki|california roll|tuna roll|salmon avocado/i, "🍣"], [/arancini/i, "🍙"],
+  [/japchae/i, "🍜"], [/sticky bun/i, "🥐"], [/dumpling/i, "🥟"], [/noodle|ramen|lo mein/i, "🍜"], [/rice/i, "🍚"],
+  [/pizza|slice/i, "🍕"], [/taco|burrito/i, "🌮"], [/sandwich|sub|wrap/i, "🥪"], [/soup|chowder/i, "🥣"],
   [/mac|pasta/i, "🍝"], [/chicken|wing/i, "🍗"], [/coffee|brew|latte/i, "☕"], [/milk|yogurt|dairy/i, "🥛"],
   [/cheese/i, "🧀"], [/flower|bouquet/i, "💐"], [/surprise|mystery|bag|box/i, "🎁"],
 ];
@@ -75,6 +76,19 @@ function shortWindow(x) {
 }
 const shortMoney = (n) => Number(n) % 1 ? money(n) : `$${Number(n)}`;
 
+// Pickup days: "YYYY-MM-DD" in local time
+const isoDay = (offset = 0) => { const d = new Date(); d.setDate(d.getDate() + offset); return d.toLocaleDateString("en-CA"); };
+const isToday = (x) => x.pickup_date === isoDay(0);
+function dayLabel(iso) {
+  if (iso === isoDay(0)) return "Today";
+  if (iso === isoDay(1)) return "Tomorrow";
+  return new Date(`${iso}T12:00`).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" });
+}
+// "today" / "tomorrow" / "on Sat, Oct 31" for sentences
+const dayWord = (iso) => iso === isoDay(0) || iso === isoDay(1) ? dayLabel(iso).toLowerCase() : `on ${dayLabel(iso)}`;
+// "3–5 PM" for today, "Tomorrow · 3–5 PM" for later days
+const whenShort = (x) => isToday(x) ? shortWindow(x) : `${dayLabel(x.pickup_date)} · ${shortWindow(x)}`;
+
 // A little urgency: "Pickup open · 25 min left" or "Opens in 1 hr 10 min"
 function countdown(d) {
   const now = new Date(), mins = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
@@ -109,7 +123,7 @@ function filtered() {
       (!q || [d.name, d.description, s.name, s.area, s.type].join(" ").toLowerCase().includes(q));
   });
   const by = {
-    soon: (a, b) => a.pickup_start.localeCompare(b.pickup_start),
+    soon: (a, b) => (a.pickup_date + a.pickup_start).localeCompare(b.pickup_date + b.pickup_start),
     price: (a, b) => a.price - b.price,
     off: (a, b) => percentOff(b) - percentOff(a),
   }[sort];
@@ -125,7 +139,7 @@ function dealCard(d) {
   const s = storeById(d.store_id);
   const clockNote = countdown(d);
   // One short line under the name; only flag what's urgent (closing soon, almost gone)
-  const pickup = clockNote.hot ? `<span class="urgent">${esc(clockNote.text)}</span>` : esc(shortWindow(d));
+  const pickup = isToday(d) && clockNote.hot ? `<span class="urgent">${esc(clockNote.text)}</span>` : esc(whenShort(d));
   const left = d.quantity <= 2 ? `<span class="urgent">Only ${d.quantity} left</span>` : `${d.quantity} left`;
   return `
     <li class="card deal" tabindex="0" data-store="${esc(s.id)}">
@@ -162,13 +176,16 @@ function markerStyle(s, hasDeals) {
 function render() {
   const shown = filtered();
   $("count").textContent = deals.length
-    ? `${shown.length} rescue${shown.length === 1 ? "" : "s"} up for grabs today`
-    : "Quiet shelves so far today";
-  const items = deals.reduce((n, d) => n + d.quantity, 0);
-  const saved = deals.reduce((n, d) => n + (d.original_price - d.price) * d.quantity, 0);
-  const bestOff = Math.max(0, ...deals.map(percentOff));
-  $("hero").hidden = !deals.length;
-  $("hero-title").textContent = `${items} item${items === 1 ? "" : "s"} looking for a home today`;
+    ? `${shown.length} rescue${shown.length === 1 ? "" : "s"} up for grabs`
+    : "Quiet shelves right now";
+  // The banner sums up what the filters are showing
+  const items = shown.reduce((n, d) => n + d.quantity, 0);
+  const saved = shown.reduce((n, d) => n + (d.original_price - d.price) * d.quantity, 0);
+  const bestOff = Math.max(0, ...shown.map(percentOff));
+  const area = $("area").value;
+  $("hero").hidden = !shown.length;
+  $("hero-kicker").textContent = `${activeType ? label(activeType) : "Fresh finds"} · last-call prices`;
+  $("hero-title").textContent = `${items} item${items === 1 ? "" : "s"} looking for a home${area ? ` in ${area}` : ""}`;
   $("hero-stats").innerHTML = `Up to <b>${bestOff}% off</b> · <b>$${Math.round(saved).toLocaleString("en-US")}</b> in savings on the table`;
   $("list").innerHTML = shown.length ? shown.map(dealCard).join("")
     : `<li class="empty-list">${deals.length ? "🔍 Nothing matches those filters. Try another area, the croissants won't wait forever."
@@ -180,7 +197,7 @@ function render() {
     const marker = markers[s.id];
     marker.setStyle(markerStyle(s, shownStores.has(s.id)));
     marker.setPopupContent(popupHtml(s));
-    // While filtering, hide stores that don't match; otherwise show every store (grey = nothing today)
+    // While filtering, hide stores that don't match; otherwise show every store (grey = nothing listed)
     if (!filtering || shownStores.has(s.id)) marker.addTo(map);
     else marker.remove();
     if (shownStores.has(s.id)) marker.bringToFront();
@@ -270,7 +287,7 @@ function setAuthMode(mode) {
   $("auth-hint").hidden = mode === "login";
   $("role-pick").hidden = mode === "login";
   $("auth-title").textContent = mode === "login" ? "Welcome back" : "Join Last Call";
-  $("auth-sub").textContent = mode === "login" ? "Sign in to save today's deals."
+  $("auth-sub").textContent = mode === "login" ? "Sign in to save tonight's deals."
     : "Good food shouldn't end up in the bin. Pick how you'll join:";
   authForm.password.autocomplete = mode === "login" ? "current-password" : "new-password";
   $("auth-errors").textContent = "";
@@ -336,7 +353,7 @@ function openReserve(dealId) {
   const s = storeById(reserving.store_id);
   $("reserve-title").textContent = reserving.name;
   $("reserve-info").innerHTML = `<b>${esc(s.name)}</b> · ${esc(s.address || s.area)}<br>
-    Pickup today ${esc(window_(reserving))} · ${money(reserving.price)} each (regular ${money(reserving.original_price)})
+    Pickup ${esc(dayWord(reserving.pickup_date))} ${esc(window_(reserving))} · ${money(reserving.price)} each (regular ${money(reserving.original_price)})
     ${reserving.description ? `<span class="reserve-desc">${esc(reserving.description)}</span>` : ""}`;
   const most = Math.min(reserving.quantity, MAX_PER_ORDER);
   reserveForm.qty.innerHTML = Array.from({ length: most }, (_, i) => `<option>${i + 1}</option>`).join("");
@@ -367,8 +384,7 @@ document.addEventListener("click", (e) => {
 
 function orderRow(o, forStore) {
   const s = storeById(o.store_id);
-  const today = o.pickup_date === new Date().toLocaleDateString("en-CA");
-  const when = today ? shortWindow(o) : `${o.pickup_date}, ${shortWindow(o)}`;
+  const when = whenShort(o);
   // Only finished reservations get a status label; open ones just show their buttons
   const status = { picked_up: "Picked up", cancelled: "Cancelled" }[o.status];
   const side = o.status !== "reserved" ? `<span class="badge">${status}</span>` : forStore
@@ -451,19 +467,19 @@ function renderDash(keepErrors = false) {
   $("dash-meta").textContent = `${label(s.type)} · ${s.address || s.area} · usual pickup ${window_(s)}`;
   const orders = [...me.orders].sort((a, b) => (a.status === "reserved" ? 0 : 1) - (b.status === "reserved" ? 0 : 1));
   $("dash-orders").innerHTML = orders.length ? orders.map((o) => orderRow(o, true)).join("")
-    : `<li class="empty">No reservations yet today.</li>`;
+    : `<li class="empty">No reservations yet.</li>`;
   for (const id of newOrderIds) $("dash-orders").querySelector(`[data-id="${CSS.escape(id)}"]`)?.classList.add("new", "live");
   $("dash-deals").innerHTML = me.deals.length ? me.deals.map((d) => {
     const sold = me.orders.filter((o) => o.deal_id === d.id && o.status !== "cancelled").reduce((n, o) => n + o.qty, 0);
     return `<li class="order">
       ${d.image ? `<img class="order-thumb" src="${esc(d.image)}" alt="">` : ""}
       <div class="order-main"><b>${esc(d.name)}</b> · ${money(d.price)} <s>${money(d.original_price)}</s><br>
-        <span>Pickup ${esc(window_(d))} · ${sold} reserved · ${d.quantity} left</span></div>
+        <span>${esc(whenShort(d))} · ${sold} reserved · ${d.quantity} left</span></div>
       <div class="order-side">${d.quantity > 0
         ? `<button type="button" class="btn btn-ghost btn-sm" data-end="${esc(d.id)}">Stop selling</button>`
         : `<span class="badge">Closed</span>`}</div>
     </li>`;
-  }).join("") : `<li class="empty">Nothing listed today. What's left on the shelf? Post it below. 📦</li>`;
+  }).join("") : `<li class="empty">Nothing listed yet. What's left on the shelf? Post it below. 📦</li>`;
   if (!keepErrors) $("deal-errors").textContent = "";
 }
 
@@ -507,6 +523,11 @@ function openStore() {
   showStoreForm(!me.store);
   if (me.store) {
     renderDash();
+    // Pickup day choices: today and the next 6 days
+    const day = dealForm.pickup_date.value;
+    dealForm.pickup_date.innerHTML = Array.from({ length: 7 }, (_, i) =>
+      `<option value="${isoDay(i)}">${esc(dayLabel(isoDay(i)))}</option>`).join("");
+    dealForm.pickup_date.value = day || isoDay(0);
     dealForm.pickup_start.value ||= me.store.pickup_start;
     dealForm.pickup_end.value ||= me.store.pickup_end;
   }

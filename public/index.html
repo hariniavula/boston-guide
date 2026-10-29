@@ -43,7 +43,7 @@
     <div class="list-wrap">
       <div id="hero" class="hero" hidden>
         <div>
-          <p class="hero-kicker">Fresh finds · last-call prices</p>
+          <p id="hero-kicker" class="hero-kicker">Fresh finds · last-call prices</p>
           <h2 id="hero-title"></h2>
           <p id="hero-stats" class="hero-stats"></p>
         </div>
@@ -129,10 +129,10 @@
         <button type="button" id="edit-store-btn" class="btn btn-outline">Edit store</button>
       </div>
 
-      <h3>Reservations today</h3>
+      <h3>Upcoming reservations</h3>
       <ul id="dash-orders" class="order-list"></ul>
 
-      <h3>Today's listings</h3>
+      <h3>Your listings</h3>
       <ul id="dash-deals" class="order-list"></ul>
 
       <h3>List an item</h3>
@@ -147,6 +147,7 @@
           <label>Deal price ($) <input name="price" type="number" min="0.01" step="0.01" required></label>
         </div>
         <div class="row">
+          <label>Pickup day <select name="pickup_date" required></select></label>
           <label>Pickup from <input name="pickup_start" type="time" required></label>
           <label>Pickup until <input name="pickup_end" type="time" required></label>
         </div>

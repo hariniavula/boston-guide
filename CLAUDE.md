@@ -16,16 +16,16 @@ customers reserve it and pick it up in the store's pickup window, paying at the 
 - **Two account roles** (`"role"` in users.json): `customer` reserves deals; `owner` runs one store.
   Older accounts without a role are customers.
 - **Owner flow:** sign up as owner → set up store (name, type, area, address, location picked on the map,
-  usual pickup window) → post items with quantity, regular price, deal price, pickup window (today only)
+  usual pickup window) → post items with quantity, regular price, deal price, pickup day (today up to 6 days ahead) and window
   → see reservations with pickup codes → mark "Picked up" or "No-show" (puts items back on sale).
-- **Customer flow:** browse list + map (coloured dot = deals today, grey = nothing today) → Reserve 1–5
+- **Customer flow:** browse list + map (coloured dot = deals listed, grey = nothing listed) → Reserve 1–5
   → get a 5-letter pickup code under "My pickups" → can cancel (items go back on sale).
 - Code: `market.py` (stores/deals/orders, all checks), routes in server.py, `public/index.html` + `app.js`.
 - Data (gitignored, created on first use): `data/stores.json`, `data/deals.json`, `data/orders.json`.
-- `python3 seed_demo.py` adds 4 real stores as demo listings, chosen by the user (Farmer Horse Coffee,
-  Stop & Shop Mission Hill, Vester, Crispy Dough Pizzeria), with today's deals, item photos in public/img/,
-  and owner logins `demo_1`…`demo_4` (test password in that file). Each store's description says it hasn't
-  joined the app. Don't present real businesses as having joined.
+- `python3 seed_demo.py` adds 16 real stores as demo listings, chosen by the user, across Mission Hill,
+  Back Bay, Seaport, North End, Chinatown, East Boston and Cambridge, with today's deals, item photos in public/img/ (items without
+  a photo show an emoji tile), and owner logins `demo_1`…`demo_16` (test password in that file). Each
+  store's description says it hasn't joined the app. Don't present real businesses as having joined.
 - The original city guide still works at `/guide.html` (`public/guide.js`), using places.json.
 
 ## Keep It Simple
@@ -163,7 +163,9 @@ server.py gets long), plus the dialog and profile markup in index.html and the l
   illustrations when there's no photo, pickup countdowns.
 - Owners get live updates: every 15 s the page checks /api/me; new reservations show a "New" tag in
   My store and a green alert (a popover, so it shows above the open dialog). Header count updates too.
-- Demo seed: 4 real stores, 9 deals, with the user's photos (fictional stores removed 2026-10-29).
+- Demo seed: 16 real stores, 39 deals (fictional stores removed 2026-10-29). Only 4 stores have photos so
+  far; the user is finding photos for the rest. Deals can be listed for today or up to 6 days ahead;
+  the seed lists a store's deals for tomorrow once its pickup window has passed today.
   The user may send more stores to add. server.py reads PORT from the environment (default 8000).
 - The city guide (99 places) is at /guide.html (no header link now). Ideas next: favourite stores, pickup reminders, a weekly
   history for owners, letting the guide's food places invite owners to join.
