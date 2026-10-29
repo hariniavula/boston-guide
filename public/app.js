@@ -368,18 +368,19 @@ document.addEventListener("click", (e) => {
 function orderRow(o, forStore) {
   const s = storeById(o.store_id);
   const today = o.pickup_date === new Date().toLocaleDateString("en-CA");
-  const when = today ? `today ${window_(o)}` : `${o.pickup_date} ${window_(o)}`;
-  const status = { reserved: "Reserved", picked_up: "Picked up", cancelled: "Cancelled" }[o.status];
-  const buttons = o.status !== "reserved" ? "" : forStore
+  const when = today ? shortWindow(o) : `${o.pickup_date}, ${shortWindow(o)}`;
+  // Only finished reservations get a status label; open ones just show their buttons
+  const status = { picked_up: "Picked up", cancelled: "Cancelled" }[o.status];
+  const side = o.status !== "reserved" ? `<span class="badge">${status}</span>` : forStore
     ? `<button type="button" class="btn btn-primary btn-sm" data-order="${esc(o.id)}" data-act="pickup">Picked up</button>
        <button type="button" class="btn btn-ghost btn-sm" data-order="${esc(o.id)}" data-act="cancel">No-show</button>`
     : `<button type="button" class="btn btn-ghost btn-sm" data-order="${esc(o.id)}" data-act="cancel">Cancel</button>`;
-  const who = forStore ? `@${esc(o.customer)}` : `${esc(s ? s.name : "Store")} · ${esc(s ? s.address || s.area : "")}`;
-  return `<li class="order ${esc(o.status)}" data-id="${esc(o.id)}">
+  const who = forStore ? `@${esc(o.customer)}` : esc(s ? s.name : "Store");
+  return `<li class="order booking ${esc(o.status)}" data-id="${esc(o.id)}">
     <div class="code">${esc(o.code)}</div>
-    <div class="order-main"><b>${o.qty} × ${esc(o.item)}</b> · ${money(o.price * o.qty)} at pickup<br>
-      <span>${who} · ${esc(when)}</span></div>
-    <div class="order-side"><span class="badge">${status}</span>${buttons}</div>
+    <div class="order-main"><b>${o.qty} × ${esc(o.item)}</b>
+      <span>${who} · ${esc(when)} · ${money(o.price * o.qty)}</span></div>
+    <div class="order-side">${side}</div>
   </li>`;
 }
 

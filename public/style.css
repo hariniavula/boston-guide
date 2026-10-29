@@ -326,13 +326,15 @@ dialog.wide { width: min(640px, 94vw); }
 .order-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
 .order-list li.empty { padding: 10px 0; color: var(--muted); font-size: 0.875rem; }
 .order { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.875rem; }
-.order-main { flex: 1; }
+.order-main { flex: 1; min-width: 0; }
+.booking .order-main b, .booking .order-main span { display: block; }
+.booking .order-main span { margin-top: 2px; }
 .order-main span { color: var(--muted); font-size: 0.8rem; }
 .order-main s { color: var(--muted); font-size: 0.8rem; }
 .order-side { display: flex; align-items: center; gap: 6px; }
 .code {
   font-family: ui-monospace, Menlo, monospace; font-weight: 600; font-size: 1rem; letter-spacing: 0.12em;
-  padding: 6px 8px; border-radius: var(--radius); background: var(--sage-tint); color: var(--sage);
+  padding: 8px 10px; border-radius: 10px; background: var(--green-tint); color: var(--green-dark);
 }
 .badge { font-size: 0.72rem; color: var(--muted); }
 .order.cancelled, .order.picked_up { opacity: 0.6; }
