@@ -108,7 +108,7 @@ nav span[hidden] { display: none; }
   color: var(--ink);
 }
 /* Custom arrow so it sits well inside the box instead of hugging the edge */
-.filters select, dialog select {
+.filters select, dialog select:not([multiple]) {  /* :not() makes it outrank the later dialog field rules */
   appearance: none;
   -webkit-appearance: none;
   padding-right: 40px;
@@ -314,7 +314,21 @@ dialog .role-pick label {
   border: 1px solid var(--border-strong); border-radius: var(--radius);
 }
 
-.reserve-info { margin: -8px 0 18px; font-size: 0.875rem; color: var(--ink-2); }
+/* Picture across the top of the reserve dialog */
+.reserve-photo { margin: -28px -28px 20px; }
+.reserve-photo .thumb { position: relative; width: 100%; height: 220px; border-radius: 10px 10px 0 0; border: none; }
+.reserve-photo .thumb img { position: absolute; inset: 0; }
+.reserve-photo .thumb.emoji { font-size: 4.5rem; }
+.reserve-info { margin: -12px 0 18px; font-size: 0.875rem; color: var(--ink-2); }
+.reserve-rows {
+  display: grid; grid-template-columns: 64px 1fr; margin: 0;
+  border-top: 1px solid var(--border);
+}
+.reserve-rows dt, .reserve-rows dd { padding: 10px 0; border-bottom: 1px solid var(--border); }
+.reserve-rows dt { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); padding-top: 12px; }
+.reserve-rows dd { margin: 0; }
+.reserve-rows dd b { display: block; color: var(--ink); font-weight: 600; }
+.reserve-rows dd span { display: block; color: var(--muted); font-size: 0.82rem; }
 
 dialog.wide { width: min(640px, 94vw); }
 .dash-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
@@ -467,4 +481,4 @@ dialog .role-pick label.role:has(input:checked) { border-color: var(--brick); ba
   font-size: 0.68rem; font-weight: 600; background: var(--green); color: #fff;
 }
 @keyframes pulse-in { from { background: #cfe6d3; } to { background: var(--sage-tint); } }
-.reserve-desc { display: block; margin-top: 8px; color: var(--muted); }
+.reserve-desc { margin: 0 0 14px; color: var(--muted); }

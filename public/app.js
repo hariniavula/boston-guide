@@ -352,9 +352,16 @@ function openReserve(dealId) {
   if (!reserving) return;
   const s = storeById(reserving.store_id);
   $("reserve-title").textContent = reserving.name;
-  $("reserve-info").innerHTML = `<b>${esc(s.name)}</b> · ${esc(s.address || s.area)}<br>
-    Pickup ${esc(dayWord(reserving.pickup_date))} ${esc(window_(reserving))} · ${money(reserving.price)} each (regular ${money(reserving.original_price)})
-    ${reserving.description ? `<span class="reserve-desc">${esc(reserving.description)}</span>` : ""}`;
+  // Same picture as the card: the photo, or the emoji tile when there isn't one
+  $("reserve-photo").innerHTML = thumb(reserving, s);
+  // Description under the title, then one labelled row each for store, pickup and price
+  $("reserve-info").innerHTML = `
+    ${reserving.description ? `<p class="reserve-desc">${esc(reserving.description)}</p>` : ""}
+    <dl class="reserve-rows">
+      <dt>Store</dt><dd><b>${esc(s.name)}</b><span>${esc(s.address || s.area)}</span></dd>
+      <dt>Pickup</dt><dd><b>${esc(dayLabel(reserving.pickup_date))}</b><span>${esc(window_(reserving))}</span></dd>
+      <dt>Price</dt><dd><b>${money(reserving.price)} each</b><span><s>${money(reserving.original_price)}</s> · ${percentOff(reserving)}% off</span></dd>
+    </dl>`;
   const most = Math.min(reserving.quantity, MAX_PER_ORDER);
   reserveForm.qty.innerHTML = Array.from({ length: most }, (_, i) => `<option>${i + 1}</option>`).join("");
   $("reserve-errors").textContent = "";
