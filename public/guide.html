@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boston Guide</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>The <span>Boston</span> Guide</h1>
+      <p class="tagline">Boston · Cambridge · Day Trips</p>
+    </div>
+    <nav>
+      <a href="/" class="btn btn-ghost nav-link">Tonight's deals</a>
+      <button id="add-btn" class="btn btn-outline">Add a place</button>
+      <span id="logged-out">
+        <button id="login-btn" class="btn btn-primary">Sign in</button>
+      </span>
+      <span id="logged-in" hidden>
+        <button id="profile-btn" class="btn btn-ghost"></button>
+        <button id="logout-btn" class="btn btn-ghost">Sign out</button>
+      </span>
+    </nav>
+  </header>
+
+  <section class="filters">
+    <input id="search" type="search" placeholder="Search places, tags…" aria-label="Search">
+    <select id="category" aria-label="Category"><option value="">All categories</option></select>
+    <select id="area" aria-label="Area"><option value="">All areas</option></select>
+    <select id="price" aria-label="Price">
+      <option value="">Any price</option>
+      <option value="free">Free</option>
+      <option value="$">$</option>
+      <option value="$$">$$</option>
+      <option value="$$$">$$$</option>
+    </select>
+    <label class="check"><input id="saved-only" type="checkbox"> Saved</label>
+  </section>
+
+  <main>
+    <div class="list-wrap">
+      <p id="count"></p>
+      <ul id="list"></ul>
+    </div>
+    <div id="map"></div>
+  </main>
+
+  <!-- Sign in / Create account -->
+  <dialog id="auth-dialog">
+    <form id="auth-form">
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-mode="login" class="tab active">Sign in</button>
+        <button type="button" role="tab" data-mode="signup" class="tab">Create account</button>
+      </div>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="auth-hint" class="hint" hidden>3–20 lowercase letters, numbers or _. Password: 8+ characters.</p>
+      <p id="auth-errors" class="errors"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" id="auth-submit" class="btn btn-primary">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Profile -->
+  <dialog id="profile-dialog">
+    <div class="profile">
+      <div class="profile-head">
+        <div class="avatar" id="profile-avatar"></div>
+        <div>
+          <h2 id="profile-name"></h2>
+          <p id="profile-since" class="hint"></p>
+        </div>
+      </div>
+      <h3>Saved places</h3>
+      <ul id="profile-saved" class="mini-list"></ul>
+      <h3>Places I added</h3>
+      <ul id="profile-added" class="mini-list"></ul>
+      <div class="actions">
+        <button type="button" class="btn btn-outline" data-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add a place -->
+  <dialog id="add-dialog">
+    <form id="add-form">
+      <h2>Add a place</h2>
+      <label>Name <input name="name" required></label>
+      <label>Category <select name="category" required></select></label>
+      <label>Area / neighborhood <input name="area" required placeholder="e.g. North End"></label>
+      <label>Address <input name="address"></label>
+      <div class="row">
+        <label>Latitude <input name="lat" type="number" step="any" required></label>
+        <label>Longitude <input name="lng" type="number" step="any" required></label>
+      </div>
+      <p class="hint">Tip: click the map to fill in the coordinates.</p>
+      <label>Price
+        <select name="price" required>
+          <option value="free">Free</option><option>$</option><option>$$</option><option>$$$</option>
+        </select>
+      </label>
+      <label>Description <textarea name="description" rows="3" required></textarea></label>
+      <label>Tags (comma separated) <input name="tags" placeholder="budget, date-idea"></label>
+      <label>Website <input name="website" type="url" placeholder="https://"></label>
+      <p id="form-errors" class="errors"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="guide.js"></script>
+</body>
+</html>

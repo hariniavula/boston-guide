@@ -1,0 +1,2219 @@
+[
+  {
+    "id": "boston-public-garden",
+    "name": "Boston Public Garden",
+    "category": "park",
+    "area": "Beacon Hill",
+    "address": "4 Charles St, Boston, MA 02116",
+    "lat": 42.3541,
+    "lng": -71.07,
+    "price": "free",
+    "description": "America's first public botanical garden, with a lagoon, weeping willows, the famous Make Way for Ducklings statues, and the Swan Boats in warmer months.",
+    "tags": [
+      "photo-spot",
+      "date-idea",
+      "family"
+    ],
+    "website": "https://www.boston.gov/parks/public-garden",
+    "verified": false
+  },
+  {
+    "id": "acorn-street",
+    "name": "Acorn Street",
+    "category": "photo-spot",
+    "area": "Beacon Hill",
+    "address": "Acorn St, Boston, MA 02108",
+    "lat": 42.3577,
+    "lng": -71.07,
+    "price": "free",
+    "description": "A short, steep cobblestone lane lined with brick row houses. It's one of the most photographed streets in the city. Go early in the morning to have it to yourself.",
+    "tags": [
+      "photo-spot",
+      "historic"
+    ],
+    "website": null,
+    "verified": false
+  },
+  {
+    "id": "old-north-church",
+    "name": "Old North Church",
+    "category": "historic-site",
+    "area": "North End",
+    "address": "193 Salem St, Boston, MA 02113",
+    "lat": 42.3663,
+    "lng": -71.0544,
+    "price": "$",
+    "description": "Boston's oldest standing church and a Freedom Trail stop, where lanterns were hung in 1775 to signal the British march toward Lexington and Concord.",
+    "tags": [
+      "freedom-trail",
+      "historic"
+    ],
+    "website": "https://www.oldnorth.com",
+    "verified": false
+  },
+  {
+    "id": "mikes-pastry",
+    "name": "Mike's Pastry",
+    "category": "dessert",
+    "area": "North End",
+    "address": "300 Hanover St, Boston, MA 02113",
+    "lat": 42.3643,
+    "lng": -71.0543,
+    "price": "$",
+    "description": "A North End bakery known for its cannoli, packed into the signature white box tied with string. Expect a line on weekends.",
+    "tags": [
+      "cannoli",
+      "budget"
+    ],
+    "website": "https://www.mikespastry.com",
+    "verified": false
+  },
+  {
+    "id": "union-oyster-house",
+    "name": "Union Oyster House",
+    "category": "restaurant",
+    "area": "Downtown",
+    "address": "41 Union St, Boston, MA 02108",
+    "lat": 42.3612,
+    "lng": -71.0569,
+    "price": "$$$",
+    "description": "A historic seafood restaurant near Faneuil Hall that's often called the oldest operating restaurant in the US. Sit at the raw bar for oysters and chowder.",
+    "tags": [
+      "seafood",
+      "historic"
+    ],
+    "website": "https://www.unionoysterhouse.com",
+    "verified": false
+  },
+  {
+    "id": "quincy-market",
+    "name": "Quincy Market",
+    "category": "shopping",
+    "area": "Downtown",
+    "address": "4 S Market St, Boston, MA 02109",
+    "lat": 42.3601,
+    "lng": -71.0548,
+    "price": "$",
+    "description": "The long granite food hall at the center of Faneuil Hall Marketplace, with dozens of food stalls inside and street performers outside.",
+    "tags": [
+      "food-hall",
+      "freedom-trail",
+      "family"
+    ],
+    "website": "https://faneuilhallmarketplace.com",
+    "verified": false
+  },
+  {
+    "id": "boston-public-library-central",
+    "name": "Boston Public Library (Central Library)",
+    "category": "museum",
+    "area": "Back Bay",
+    "address": "700 Boylston St, Boston, MA 02116",
+    "lat": 42.3493,
+    "lng": -71.0782,
+    "price": "free",
+    "description": "A grand library on Copley Square with the green-lamped Bates Hall reading room, murals, and a quiet courtyard. It's free to wander and a good rainy-day stop.",
+    "tags": [
+      "rainy-day",
+      "photo-spot",
+      "budget"
+    ],
+    "website": "https://www.bpl.org",
+    "verified": false
+  },
+  {
+    "id": "isabella-stewart-gardner-museum",
+    "name": "Isabella Stewart Gardner Museum",
+    "category": "museum",
+    "area": "Fenway",
+    "address": "25 Evans Way, Boston, MA 02115",
+    "lat": 42.3382,
+    "lng": -71.0991,
+    "price": "$$",
+    "description": "An art collection displayed in a Venetian-style palace around a flowering courtyard. It's also known for the 1990 art heist whose empty frames still hang on the walls.",
+    "tags": [
+      "art",
+      "rainy-day",
+      "date-idea"
+    ],
+    "website": "https://www.gardnermuseum.org",
+    "verified": false
+  },
+  {
+    "id": "fenway-park",
+    "name": "Fenway Park",
+    "category": "attraction",
+    "area": "Fenway",
+    "address": "4 Jersey St, Boston, MA 02215",
+    "lat": 42.3467,
+    "lng": -71.0972,
+    "price": "$$",
+    "description": "Home of the Red Sox since 1912 and the oldest ballpark in Major League Baseball. Catch a game or take a ballpark tour to see the Green Monster up close.",
+    "tags": [
+      "sports",
+      "historic"
+    ],
+    "website": "https://www.mlb.com/redsox/ballpark",
+    "verified": false
+  },
+  {
+    "id": "arnold-arboretum",
+    "name": "Arnold Arboretum",
+    "category": "park",
+    "area": "Jamaica Plain",
+    "address": "125 Arborway, Boston, MA 02130",
+    "lat": 42.3074,
+    "lng": -71.1206,
+    "price": "free",
+    "description": "Harvard's 281-acre tree collection and part of the Emerald Necklace. Climb Peters Hill for a skyline view, or come in May for the lilacs.",
+    "tags": [
+      "nature",
+      "photo-spot",
+      "budget"
+    ],
+    "website": "https://arboretum.harvard.edu",
+    "verified": false
+  },
+  {
+    "id": "castle-island",
+    "name": "Castle Island",
+    "category": "park",
+    "area": "South Boston",
+    "address": "2010 William J Day Blvd, Boston, MA 02127",
+    "lat": 42.3378,
+    "lng": -71.0124,
+    "price": "free",
+    "description": "A waterfront park around Fort Independence with a loop path around Pleasure Bay. Watch planes land at Logan and grab a hot dog at Sullivan's.",
+    "tags": [
+      "waterfront",
+      "budget",
+      "walk"
+    ],
+    "website": "https://www.mass.gov/locations/castle-island-pleasure-bay-m-street-beach-and-carson-beach",
+    "verified": false
+  },
+  {
+    "id": "mit-museum",
+    "name": "MIT Museum",
+    "category": "museum",
+    "area": "Cambridge",
+    "address": "314 Main St, Cambridge, MA 02142",
+    "lat": 42.3624,
+    "lng": -71.0868,
+    "price": "$$",
+    "description": "A museum in Kendall Square with hands-on exhibits about robots, AI, holograms and other MIT research.",
+    "tags": [
+      "science",
+      "rainy-day",
+      "family"
+    ],
+    "website": "https://mitmuseum.mit.edu",
+    "verified": false
+  },
+  {
+    "id": "brattle-theatre",
+    "name": "Brattle Theatre",
+    "category": "entertainment",
+    "area": "Cambridge",
+    "address": "40 Brattle St, Cambridge, MA 02138",
+    "lat": 42.3742,
+    "lng": -71.1209,
+    "price": "$",
+    "description": "A nonprofit single-screen movie house in Harvard Square that shows classics, cult films and themed series. It's a cozy pick for a date night.",
+    "tags": [
+      "movies",
+      "date-idea",
+      "hidden-gem"
+    ],
+    "website": "https://www.brattlefilm.org",
+    "verified": false
+  },
+  {
+    "id": "peabody-essex-museum",
+    "name": "Peabody Essex Museum",
+    "category": "museum",
+    "area": "Salem",
+    "address": "161 Essex St, Salem, MA 01970",
+    "lat": 42.5216,
+    "lng": -70.8925,
+    "price": "$$",
+    "description": "A major art and culture museum in downtown Salem. Its highlight is Yin Yu Tang, a 200-year-old Chinese house moved here piece by piece. Reach it from Boston by commuter rail or ferry.",
+    "tags": [
+      "day-trip",
+      "art",
+      "rainy-day"
+    ],
+    "website": "https://www.pem.org",
+    "verified": false
+  },
+  {
+    "name": "Green Hause",
+    "category": "cafe",
+    "area": "Mission Hill",
+    "address": "1520 Tremont St",
+    "lat": 42.332431385643,
+    "lng": -71.09968274048394,
+    "price": "$",
+    "description": "a cute spot to work and get coffee/matcha and pastries and light bites.",
+    "tags": [
+      "cafe",
+      "study-spot"
+    ],
+    "website": "https://greenhauscafe.square.site/",
+    "id": "green-hause",
+    "verified": false
+  },
+  {
+    "name": "Crispy Dough Pizzeria",
+    "category": "restaurant",
+    "area": "Mission Hill",
+    "address": "1514 Tremont St, Boston, MA 02120",
+    "lat": 42.33252797390421,
+    "lng": -71.09969077101688,
+    "price": "$",
+    "description": "A great late night pizza spot",
+    "tags": [
+      "pizza",
+      "late-night"
+    ],
+    "website": "https://crispydoughpizzeria.orderrit.com/",
+    "id": "crispy-dough-pizzeria",
+    "verified": false,
+    "added_by": "hariniavula"
+  },
+  {
+    "id": "boston-common",
+    "name": "Boston Common",
+    "category": "park",
+    "area": "Downtown",
+    "address": "139 Tremont St, Boston, MA 02111",
+    "lat": 42.355,
+    "lng": -71.06555556,
+    "price": "free",
+    "description": "This is the oldest city park in the country and the starting point of the Freedom Trail. Pick up a trail map at the visitor center on the Tremont Street side, then cut across toward the Frog Pond. It skates in winter and has a spray pool in summer. Get off at Park Street on the Red or Green Line.",
+    "tags": [
+      "freedom-trail",
+      "family",
+      "nature",
+      "budget"
+    ],
+    "website": "https://www.boston.gov/parks/boston-common",
+    "sources": [
+      "https://www.boston.gov/departments/parks-and-recreation/improvements-boston-common-parkman-plaza-and-tremont-street-edge",
+      "https://en.wikipedia.org/wiki/Boston_Common",
+      "https://www.meetboston.com/plan/visitor-centers-and-guides/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "the-embrace",
+    "name": "The Embrace",
+    "category": "historic-site",
+    "area": "Downtown",
+    "address": null,
+    "lat": 42.35494,
+    "lng": -71.06436,
+    "price": "free",
+    "description": "Hank Willis Thomas made this 20-foot bronze of interlocked arms, which went up in 2022 to honor Martin Luther King Jr. and Coretta Scott King. It stands in the 1965 Freedom Plaza, between the Common's visitor center and the Boston Massacre Monument. Walk through the middle and look up for the best photo.",
+    "tags": [
+      "photo-spot",
+      "art",
+      "historic",
+      "budget"
+    ],
+    "website": "https://embraceboston.org",
+    "sources": [
+      "https://en.wikipedia.org/wiki/The_Embrace",
+      "https://www.nbcboston.com/on-air/as-seen-on/latoyia-edwards-opens-the-embrace-unveiling/2944779/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "park-street-church",
+    "name": "Park Street Church",
+    "category": "historic-site",
+    "area": "Downtown",
+    "address": "1 Park St, Boston, MA 02108",
+    "lat": 42.356911,
+    "lng": -71.062151,
+    "price": "free",
+    "description": "This white steeple at the corner of Park and Tremont has been an active congregation since 1809, and it's right above the Park Street T stop. It's a Freedom Trail stop, but the inside is mostly open for summer tours (July and August, Tuesday to Saturday) and Sunday services. Next door is the Granary Burying Ground, where Paul Revere and John Hancock are buried.",
+    "tags": [
+      "freedom-trail",
+      "historic",
+      "budget"
+    ],
+    "website": "https://www.parkstreet.org",
+    "sources": [
+      "https://www.parkstreet.org",
+      "https://www.thefreedomtrail.org/node/20",
+      "https://en.wikipedia.org/wiki/Park_Street_Church",
+      "https://www.timeout.com/boston/things-to-do/park-street-church"
+    ],
+    "verified": true
+  },
+  {
+    "id": "kings-chapel",
+    "name": "King's Chapel",
+    "category": "historic-site",
+    "area": "Downtown",
+    "address": "58 Tremont St, Boston, MA 02108",
+    "lat": 42.35805556,
+    "lng": -71.06,
+    "price": "$",
+    "description": "This dark granite church at Tremont and School Streets is still an active Unitarian congregation. Pay a few dollars for the main level, or take the Bells and Bones tour down into the crypt and up the tower to see a bell cast by Paul Revere. The burying ground next door is free and older than the church.",
+    "tags": [
+      "freedom-trail",
+      "historic",
+      "rainy-day"
+    ],
+    "website": "https://www.kings-chapel.org",
+    "sources": [
+      "https://www.kings-chapel.org/visit.html",
+      "https://en.wikipedia.org/wiki/King%27s_Chapel",
+      "https://www.bu.edu/articles/2017/kings-chapel/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "old-south-meeting-house",
+    "name": "Old South Meeting House",
+    "category": "historic-site",
+    "area": "Downtown",
+    "address": "310 Washington St, Boston, MA 02108",
+    "lat": 42.35694444,
+    "lng": -71.05861111,
+    "price": "$$",
+    "description": "This 1729 meeting house at Washington and Milk Streets is where colonists gathered the night of the Tea Party. One ticket from Revolutionary Spaces also gets you into the Old State House, a five-minute walk away. Through the end of 2026 there's also Ruckus!, a short immersive show inside. The nearest stops are Downtown Crossing and State.",
+    "tags": [
+      "freedom-trail",
+      "historic",
+      "rainy-day"
+    ],
+    "website": "https://revolutionaryspaces.org",
+    "sources": [
+      "https://revolutionaryspaces.org/visit/museum-admission",
+      "https://en.wikipedia.org/wiki/Old_South_Meeting_House"
+    ],
+    "verified": true
+  },
+  {
+    "id": "old-state-house",
+    "name": "Old State House",
+    "category": "museum",
+    "area": "Downtown",
+    "address": "206 Washington St, Boston, MA 02109",
+    "lat": 42.35875,
+    "lng": -71.05747,
+    "price": "$$",
+    "description": "Built in 1713, this is Boston's oldest surviving public building. The Declaration of Independence was read aloud from its balcony, and the Boston Massacre happened on the street just outside, where a cobblestone circle marks the spot. The State T station is in its basement. Admission is a joint ticket with the Old South Meeting House.",
+    "tags": [
+      "freedom-trail",
+      "historic",
+      "rainy-day",
+      "photo-spot"
+    ],
+    "website": "https://revolutionaryspaces.org",
+    "sources": [
+      "https://revolutionaryspaces.org/visit/museum-admission",
+      "https://en.wikipedia.org/wiki/Old_State_House_(Boston)"
+    ],
+    "verified": true
+  },
+  {
+    "id": "faneuil-hall",
+    "name": "Faneuil Hall",
+    "category": "historic-site",
+    "area": "Downtown",
+    "address": "1 Faneuil Hall Sq, Boston, MA 02109",
+    "lat": 42.36,
+    "lng": -71.05611111,
+    "price": "free",
+    "description": "This 1742 market hall is free to enter. The ground floor has an NPS visitor center and shops, and the Great Hall upstairs is where colonists argued against British rule. Rangers give 15-minute talks there several times a day, Wednesday through Sunday. Go up early before the Quincy Market crowds arrive. Look for the gilded grasshopper weathervane on the roof.",
+    "tags": [
+      "freedom-trail",
+      "historic",
+      "family",
+      "budget"
+    ],
+    "website": "https://www.nps.gov/bost/learn/historyculture/fh.htm",
+    "sources": [
+      "https://www.nps.gov/bost/learn/historyculture/fh.htm",
+      "https://en.wikipedia.org/wiki/Faneuil_Hall",
+      "https://www.frommers.com/destinations/boston/attractions/faneuil-hall"
+    ],
+    "verified": true
+  },
+  {
+    "id": "massachusetts-state-house",
+    "name": "Massachusetts State House",
+    "category": "historic-site",
+    "area": "Beacon Hill",
+    "address": "24 Beacon St, Boston, MA 02133",
+    "lat": 42.35816667,
+    "lng": -71.06369444,
+    "price": "free",
+    "description": "The gold dome at the top of the Common is the working state capitol. Free guided tours run on weekdays, roughly 10am to 3:30pm. Book ahead by phone, go in through the General Hooker entrance, and expect airport-style security. Inside, look for the Sacred Cod hanging in the House chamber. Park Street station is a short walk uphill.",
+    "tags": [
+      "freedom-trail",
+      "historic",
+      "photo-spot",
+      "budget"
+    ],
+    "website": "https://malegislature.gov",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Massachusetts_State_House",
+      "https://www.timeout.com/boston/attractions/massachusetts-state-house",
+      "https://www.bu.edu/federal/?p=8878"
+    ],
+    "verified": true
+  },
+  {
+    "id": "nichols-house-museum",
+    "name": "Nichols House Museum",
+    "category": "museum",
+    "area": "Beacon Hill",
+    "address": "55 Mount Vernon St, Boston, MA 02108",
+    "lat": 42.35866944,
+    "lng": -71.06592222,
+    "price": "$$",
+    "description": "This Bulfinch-designed townhouse is the only Beacon Hill home you can tour with its original furnishings. It belonged to landscape gardener and suffragist Rose Standish Nichols. Small guided tours start on the hour, late morning, Tuesday through Sunday. Afterward, walk a block to Louisburg Square and Acorn Street.",
+    "tags": [
+      "historic",
+      "hidden-gem",
+      "rainy-day"
+    ],
+    "website": "https://www.nicholshousemuseum.org",
+    "sources": [
+      "https://nicholshousemuseum.org",
+      "https://en.wikipedia.org/wiki/Nichols_House_Museum"
+    ],
+    "verified": true
+  },
+  {
+    "id": "boston-athenaeum",
+    "name": "Boston Athenaeum",
+    "category": "museum",
+    "area": "Beacon Hill",
+    "address": "10 1/2 Beacon St, Boston, MA 02108",
+    "lat": 42.35804444,
+    "lng": -71.06215833,
+    "price": "$",
+    "description": "This is one of the country's oldest membership libraries, behind a plain door on Beacon Street. Non-members can buy a ticket at the lobby desk for the first-floor gallery and reading areas. To see the fifth-floor reading room, you need a pricier day pass booked ahead. It's a quiet rainy-day stop near Park Street station.",
+    "tags": [
+      "books",
+      "art",
+      "hidden-gem",
+      "rainy-day"
+    ],
+    "website": "https://www.bostonathenaeum.org",
+    "sources": [
+      "https://www.bostonathenaeum.org/visit",
+      "https://en.wikipedia.org/wiki/Boston_Athen%C3%A6um",
+      "https://www.bostonmagazine.com/?p=2344862"
+    ],
+    "verified": true
+  },
+  {
+    "id": "cheers-beacon-hill",
+    "name": "Cheers Beacon Hill",
+    "category": "bar",
+    "area": "Beacon Hill",
+    "address": "84 Beacon St, Boston, MA 02108",
+    "lat": 42.355888,
+    "lng": -71.071222,
+    "price": "$$",
+    "description": "Before it was the bar from the opening credits of Cheers, this was the Bull & Finch Pub. It's on the lower level of a Beacon Street mansion across from the Public Garden. Go for a beer and a photo out front rather than for the pub food. Arlington and Charles/MGH are the closest T stops.",
+    "tags": [
+      "photo-spot",
+      "date-idea"
+    ],
+    "website": "https://cheersboston.com",
+    "sources": [
+      "https://cheersboston.com/private-events",
+      "https://en.wikipedia.org/wiki/Cheers_Beacon_Hill",
+      "https://www.timeout.com/boston/bars/cheers"
+    ],
+    "verified": true
+  },
+  {
+    "id": "brattle-book-shop",
+    "name": "Brattle Book Shop",
+    "category": "shopping",
+    "area": "Downtown",
+    "address": "9 West St, Boston, MA 02111",
+    "lat": 42.354686,
+    "lng": -71.062027,
+    "price": "$",
+    "description": "This is one of the oldest used bookstores in the country, just off Downtown Crossing. It has two floors of used books and a third floor of rare and antiquarian titles. Check the outdoor lot next door first, where carts of cheap books stay out year-round.",
+    "tags": [
+      "books",
+      "budget",
+      "hidden-gem",
+      "photo-spot"
+    ],
+    "website": "https://www.brattlebookshop.com",
+    "sources": [
+      "https://www.brattlebookshop.com/brattlecast/tag/new+england",
+      "https://www.atlasobscura.com/places/brattle-book-shop",
+      "https://www.timeout.com/boston/shopping/brattle-book-shop"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "boston-public-market",
+    "name": "Boston Public Market",
+    "category": "shopping",
+    "area": "Downtown",
+    "address": "100 Hanover St, Boston, MA 02108",
+    "lat": 42.362039,
+    "lng": -71.056895,
+    "price": "$",
+    "description": "An indoor, year-round market where every vendor sells food grown or made in New England: cider donuts, local cheese, oysters, maple and more. Come on a Friday or Saturday and you can walk straight outside into the Haymarket produce stalls. Haymarket station is right next door.",
+    "tags": [
+      "food-hall",
+      "rainy-day",
+      "budget"
+    ],
+    "website": "https://bostonpublicmarket.org",
+    "sources": [
+      "https://bostonpublicmarket.org/visit/",
+      "https://en.wikipedia.org/wiki/Boston_Public_Market",
+      "https://www.timeout.com/boston/shopping/boston-public-market"
+    ],
+    "verified": true
+  },
+  {
+    "id": "haymarket",
+    "name": "Haymarket",
+    "category": "shopping",
+    "area": "Downtown",
+    "address": "Blackstone St, Boston, MA 02109",
+    "lat": 42.361583,
+    "lng": -71.056083,
+    "price": "$",
+    "description": "An old-school open-air produce market. Pushcart vendors line Blackstone Street on Fridays and Saturdays only, and fruit and vegetables go for a fraction of supermarket prices. Bring cash, go early for the best picks, and expect to buy by the box or bag, not by the piece. It sits next to Haymarket station and the Greenway.",
+    "tags": [
+      "budget",
+      "historic",
+      "student-favorite"
+    ],
+    "website": "http://www.haymarketboston.org/",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Haymarket_(Boston)",
+      "https://www.bostonglobe.com/2022/09/02/business/old-boston-collides-with-new-storage-dispute-haymarket"
+    ],
+    "verified": false
+  },
+  {
+    "id": "rose-kennedy-greenway",
+    "name": "Rose Kennedy Greenway",
+    "category": "park",
+    "area": "Downtown",
+    "address": null,
+    "lat": 42.3571806,
+    "lng": -71.0512556,
+    "price": "free",
+    "description": "A string of parks, about 1.5 miles long, built on top of the buried Central Artery. It runs from Chinatown past the waterfront to the North End. Kids like the Rings Fountain in the Wharf District and the carousel with carved local animals. In warmer months there are food trucks, a beer garden and free events.",
+    "tags": [
+      "family",
+      "budget",
+      "photo-spot",
+      "waterfront"
+    ],
+    "website": "https://www.rosekennedygreenway.org",
+    "sources": [
+      "https://www.rosekennedygreenway.org/",
+      "https://en.wikipedia.org/wiki/Rose_Fitzgerald_Kennedy_Greenway",
+      "https://www.bostonplans.org/planning/planning-initiatives/rose-fitzgerald-kennedy-greenway-planning"
+    ],
+    "verified": true
+  },
+  {
+    "id": "new-england-aquarium",
+    "name": "New England Aquarium",
+    "category": "attraction",
+    "area": "Downtown",
+    "address": "1 Central Wharf, Boston, MA 02110",
+    "lat": 42.35917,
+    "lng": -71.04944,
+    "price": "$$",
+    "description": "The main event is the four-story Giant Ocean Tank, ringed by a ramp that spirals up around it. Watch the penguin colony at the bottom on your way in. Book tickets online ahead of weekends and school vacations. Take the Blue Line to Aquarium station, and Long Wharf is right outside if you want a harbor cruise afterward.",
+    "tags": [
+      "family",
+      "rainy-day",
+      "waterfront",
+      "science"
+    ],
+    "website": "https://www.neaq.org",
+    "sources": [
+      "https://www.neaq.org/visit/",
+      "https://en.wikipedia.org/wiki/New_England_Aquarium"
+    ],
+    "verified": true
+  },
+  {
+    "id": "museum-of-science",
+    "name": "Museum of Science",
+    "category": "museum",
+    "area": "West End",
+    "address": "1 Science Park, Boston, MA 02114",
+    "lat": 42.3675,
+    "lng": -71.07111,
+    "price": "$$",
+    "description": "Hands-on science museum that sits on a dam across the Charles River. Plan on half a day for the exhibit halls, and catch the indoor lightning show at the Theater of Electricity. The planetarium and Omni theater cost extra, so pick one rather than doing everything. Science Park station on the Green Line is at the door.",
+    "tags": [
+      "family",
+      "rainy-day",
+      "science"
+    ],
+    "website": "https://www.mos.org",
+    "sources": [
+      "https://www.mos.org/",
+      "https://en.wikipedia.org/wiki/Museum_of_Science_(Boston)",
+      "https://brooklinelibrary.libcal.com/passes/mos"
+    ],
+    "verified": true
+  },
+  {
+    "id": "bell-in-hand-tavern",
+    "name": "Bell in Hand Tavern",
+    "category": "bar",
+    "area": "Downtown",
+    "address": "45 Union St, Boston, MA 02108",
+    "lat": 42.3617,
+    "lng": -71.0571,
+    "price": "$$",
+    "description": "This tavern dates its founding to 1795 and calls itself one of the oldest bars in the country, though the current building is newer. It's a busy pub-food spot by day, and later at night it turns into a crowded bar with live music and karaoke. There's free stand-up comedy on Tuesday evenings. It's a short walk from Faneuil Hall and Haymarket station.",
+    "tags": [
+      "historic",
+      "late-night",
+      "music",
+      "freedom-trail"
+    ],
+    "website": "https://thebellinhand.com",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Bell_in_Hand_Tavern",
+      "https://www.timeout.com/boston/bars/bell-in-hand-tavern",
+      "https://www.thebostoncalendar.com/events/bell-in-hand-comedy-night-no-cover-all-laughs--56"
+    ],
+    "verified": false
+  },
+  {
+    "id": "green-dragon-tavern",
+    "name": "Green Dragon Tavern",
+    "category": "bar",
+    "area": "Downtown",
+    "address": "11 Marshall St, Boston, MA 02108",
+    "lat": 42.361438,
+    "lng": -71.056794,
+    "price": "$$",
+    "description": "An Irish-style pub named after the tavern where the Sons of Liberty met. The original stood nearby on Union Street, and this bar dates from 1993. Come for a pint and New England seafood after walking the Freedom Trail. Cover bands play most nights and there's comedy on Mondays. It's near Haymarket station.",
+    "tags": [
+      "late-night",
+      "music",
+      "freedom-trail"
+    ],
+    "website": "https://www.greendragonboston.com",
+    "sources": [
+      "https://www.greendragonboston.com/",
+      "https://www.timeout.com/boston/bars/green-dragon-tavern",
+      "https://theclio.com/entry/22494"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "high-street-place",
+    "name": "High Street Place",
+    "category": "shopping",
+    "area": "Downtown",
+    "address": "100 High St, Boston, MA 02110",
+    "lat": 42.35444,
+    "lng": -71.055623,
+    "price": "$$",
+    "description": "A Financial District food hall with around 20 vendors and several bars. Wheelhouse burgers, Tigerbaby's Southeast Asian plates and sushi from Fuji are some of the current options. Weekday lunch is packed with office workers, so early evening is calmer. It's closed Sundays, and the food stalls stop serving an hour before the bars close.",
+    "tags": [
+      "food-hall",
+      "rainy-day",
+      "date-idea"
+    ],
+    "website": "https://www.highstreetplace.com",
+    "sources": [
+      "https://www.highstreetplace.com/",
+      "https://whdh.com/news/new-food-and-beverage-hall-featuring-array-of-vendors-now-open-in-boston/",
+      "https://bostonuncovered.com/high-street-place-best-food-hall-america/"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "paul-revere-house",
+    "name": "Paul Revere House",
+    "category": "historic-site",
+    "area": "North End",
+    "address": "19 North Square, Boston, MA 02113",
+    "lat": 42.36375,
+    "lng": -71.05367,
+    "price": "$",
+    "description": "Paul Revere's own wooden house from the 1680s, the oldest building in downtown Boston. The self-guided visit takes about 30 minutes. Adult tickets are cheap, and kids pay a dollar. Pair it with a cannoli on Hanover Street a block away. Haymarket or Aquarium station is about a 10-minute walk.",
+    "tags": [
+      "freedom-trail",
+      "historic",
+      "family",
+      "budget"
+    ],
+    "website": "https://www.paulreverehouse.org",
+    "sources": [
+      "https://www.paulreverehouse.org/hours-prices/",
+      "https://www.nps.gov/bost/historyculture/prh.htm",
+      "https://en.wikipedia.org/wiki/Paul_Revere_House"
+    ],
+    "verified": true
+  },
+  {
+    "id": "caff-vittoria",
+    "name": "Caffè Vittoria",
+    "category": "cafe",
+    "area": "North End",
+    "address": "290-296 Hanover St, Boston, MA 02113",
+    "lat": 42.3642,
+    "lng": -71.0545,
+    "price": "$",
+    "description": "Open since 1929, Vittoria is often called Boston's first Italian café. It has old espresso machines on display, marble tables and a full bar. Order a cappuccino or the hot chocolate with tiramisu, or an espresso martini at night. Weekend evenings get crowded, so go on a weeknight for a table.",
+    "tags": [
+      "date-idea",
+      "late-night",
+      "historic"
+    ],
+    "website": "http://vittoriacaffe.com",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Caff%C3%A9_Vittoria",
+      "https://www.nbcboston.com/news/national-international/boston-north-end-cafe-review-caffe-vittoria/3583901/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "neptune-oyster",
+    "name": "Neptune Oyster",
+    "category": "restaurant",
+    "area": "North End",
+    "address": "63 Salem St, Boston, MA 02113",
+    "lat": 42.3633,
+    "lng": -71.056,
+    "price": "$$$",
+    "description": "A tiny oyster bar, around 37 seats, famous for its lobster roll: order it hot with butter or cold with mayo. Start with a mixed plate from the raw bar. It's walk-in only, so arrive right at the 11am opening or expect a long wait. It's a few minutes' walk from Haymarket station.",
+    "tags": [
+      "date-idea",
+      "waterfront"
+    ],
+    "website": "https://www.neptuneoyster.com",
+    "sources": [
+      "https://www.neptuneoyster.com/",
+      "https://en.wikipedia.org/wiki/Neptune_Oyster",
+      "https://www.timeout.com/boston/restaurants/neptune-oyster"
+    ],
+    "verified": true
+  },
+  {
+    "id": "bovas-bakery",
+    "name": "Bova's Bakery",
+    "category": "dessert",
+    "area": "North End",
+    "address": "134 Salem St, Boston, MA 02113",
+    "lat": 42.365195,
+    "lng": -71.055587,
+    "price": "$",
+    "description": "A family bakery from 1926 that stays open 24 hours a day. That makes it the go-to for a 2am cannoli or a slice of Sicilian pizza after the bars. It's on Salem Street rather than Hanover, so lines are usually shorter than at the better-known pastry shops. Grab a loaf of warm Italian bread to take home too.",
+    "tags": [
+      "late-night",
+      "budget",
+      "student-favorite"
+    ],
+    "website": "https://www.bovabakeryboston.net",
+    "sources": [
+      "https://www.bovabakeryboston.net/",
+      "https://timeout.com/boston/restaurants/bovas-bakery",
+      "https://www.boston.com/food/restaurants/2018/11/16/24-hour-restaurants-open-late/"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "modern-pastry",
+    "name": "Modern Pastry",
+    "category": "dessert",
+    "area": "North End",
+    "address": "257 Hanover St, Boston, MA 02113",
+    "lat": 42.363288,
+    "lng": -71.054818,
+    "price": "$",
+    "description": "A family-run Italian bakery for more than 90 years, and the main rival to Mike's across the street. Here the cannoli are filled when you order, so the shell stays crisp. Try a lobster tail or the ricotta pie as well. There's a sit-down dessert room, Modern Underground, downstairs if you'd rather not eat on the sidewalk.",
+    "tags": [
+      "budget",
+      "date-idea",
+      "late-night"
+    ],
+    "website": "https://www.modernpastry.com",
+    "sources": [
+      "https://www.modernpastry.com/",
+      "https://www.theinfatuation.com/boston/reviews/modern-pastry",
+      "https://www.timeout.com/boston/restaurants/modern-pastry"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "bunker-hill-monument",
+    "name": "Bunker Hill Monument",
+    "category": "historic-site",
+    "area": "Charlestown",
+    "address": "Monument Square, Charlestown, MA 02129",
+    "lat": 42.376361,
+    "lng": -71.060778,
+    "price": "free",
+    "description": "A 221-foot granite obelisk marking the 1775 Battle of Bunker Hill, which was actually fought on Breed's Hill. You can climb the 294 spiral steps for free for views over the harbor and city. The free Bunker Hill Museum across the street has a panoramic mural of the battle. It's the last stop on the Freedom Trail, and Community College station on the Orange Line is about a 10-minute walk.",
+    "tags": [
+      "freedom-trail",
+      "historic",
+      "budget",
+      "photo-spot"
+    ],
+    "website": "https://www.nps.gov/bost/planyourvisit/bhm.htm",
+    "sources": [
+      "https://www.nps.gov/bost/planyourvisit/bhm.htm",
+      "https://en.wikipedia.org/wiki/Bunker_Hill_Monument",
+      "https://www.timeout.com/boston/attractions/bunker-hill-monument"
+    ],
+    "verified": true
+  },
+  {
+    "id": "uss-constitution",
+    "name": "USS Constitution",
+    "category": "historic-site",
+    "area": "Charlestown",
+    "address": "Pier 1, Charlestown Navy Yard, Charlestown, MA 02129",
+    "lat": 42.3725,
+    "lng": -71.0566,
+    "price": "free",
+    "description": "Commissioned in 1797, 'Old Ironsides' is the oldest commissioned warship still afloat, and she's still crewed by active-duty U.S. Navy sailors who give free tours on deck. Adults need a physical photo ID (digital IDs aren't accepted) and must go through security. The ship is closed some weekdays, so check the Navy's schedule first. Take the ferry from Long Wharf or walk over the bridge from North Station.",
+    "tags": [
+      "freedom-trail",
+      "historic",
+      "waterfront",
+      "family"
+    ],
+    "website": "https://www.navy.mil/USS-Constitution/",
+    "sources": [
+      "https://www.navy.mil/USS-Constitution/Hours-Visitor-Info/",
+      "https://www.nps.gov/bost/learn/historyculture/ussconst.htm",
+      "https://en.wikipedia.org/wiki/USS_Constitution"
+    ],
+    "verified": true
+  },
+  {
+    "id": "trinity-church",
+    "name": "Trinity Church",
+    "category": "historic-site",
+    "area": "Back Bay",
+    "address": "206 Clarendon St, Boston, MA 02116",
+    "lat": 42.35,
+    "lng": -71.0756,
+    "price": "$",
+    "description": "H.H. Richardson's Romanesque church faces Copley Square, and the interior is covered in murals and stained glass, including windows by John La Farge. Admission is $10 and includes the drop-in guided tours, Tuesday through Saturday 10am to 4:30pm. Get off at Copley on the Green Line and pair it with the Boston Public Library across the square.",
+    "tags": [
+      "historic",
+      "art",
+      "photo-spot",
+      "rainy-day"
+    ],
+    "website": "https://trinitychurchboston.org",
+    "sources": [
+      "https://trinitychurchboston.org/tours",
+      "https://en.wikipedia.org/wiki/Trinity_Church_(Boston)"
+    ],
+    "verified": true
+  },
+  {
+    "id": "old-south-church",
+    "name": "Old South Church",
+    "category": "historic-site",
+    "area": "Back Bay",
+    "address": "645 Boylston St, Boston, MA 02116",
+    "lat": 42.3502,
+    "lng": -71.078,
+    "price": "free",
+    "description": "Look for the Venetian Gothic bell tower at the corner of Boylston and Dartmouth. The congregation dates to 1669, and it's the church that once met at the Old South Meeting House downtown. The building is a National Historic Landmark right above the Copley T stop, and it's close to the Boston Marathon finish line.",
+    "tags": [
+      "historic",
+      "photo-spot",
+      "budget"
+    ],
+    "website": "https://www.oldsouth.org",
+    "sources": [
+      "https://www.oldsouth.org",
+      "https://en.wikipedia.org/wiki/Old_South_Church"
+    ],
+    "verified": true
+  },
+  {
+    "id": "view-boston",
+    "name": "View Boston",
+    "category": "attraction",
+    "area": "Back Bay",
+    "address": "800 Boylston St, Boston, MA 02199",
+    "lat": 42.3472,
+    "lng": -71.0825,
+    "price": "$$",
+    "description": "This is the observatory at the top of the Prudential Tower, with 360-degree views from the harbor out to the Blue Hills. The entrance is next to center court in the Prudential Center. It's open daily 10am to 10pm, and general admission starts around $32. Time your visit for sunset, and take the Green Line to Prudential or Copley.",
+    "tags": [
+      "photo-spot",
+      "date-idea",
+      "rainy-day",
+      "family"
+    ],
+    "website": "https://www.viewboston.com",
+    "sources": [
+      "https://www.viewboston.com",
+      "https://www.cbsnews.com/boston/news/view-boston-observatory-prudential-opening-ticket-prices-admission/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "newbury-street",
+    "name": "Newbury Street",
+    "category": "shopping",
+    "area": "Back Bay",
+    "address": null,
+    "lat": 42.3492,
+    "lng": -71.0842,
+    "price": "free",
+    "description": "Eight blocks of shops in brownstones, running from the Public Garden to Mass Ave. The high-end labels sit near Arlington Street, and the stores get cheaper and more casual toward Mass Ave. In summer, look out for the Open Newbury car-free Sundays. You can start at Arlington, Copley, or Hynes on the Green Line.",
+    "tags": [
+      "photo-spot",
+      "date-idea",
+      "student-favorite"
+    ],
+    "website": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/Newbury_Street",
+      "https://www.boston.com/community/readers-say/best-newbury-street-stores/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "charles-river-esplanade",
+    "name": "Charles River Esplanade",
+    "category": "park",
+    "area": "Back Bay",
+    "address": null,
+    "lat": 42.3562,
+    "lng": -71.076,
+    "price": "free",
+    "description": "A riverside park along the Boston bank of the Charles, run by the state DCR. It has running and biking paths, docks, lagoons, and lawns where people watch sailboats at sunset. To get in from Back Bay, cross the Arthur Fiedler footbridge at Beacon and Arlington, or walk over from Charles/MGH on the Red Line.",
+    "tags": [
+      "waterfront",
+      "nature",
+      "budget",
+      "date-idea"
+    ],
+    "website": "https://www.mass.gov/service-details/charles-river-esplanade-new-basin-complex",
+    "sources": [
+      "https://www.mass.gov/service-details/charles-river-esplanade-new-basin-complex",
+      "https://esplanade.org/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "hatch-memorial-shell",
+    "name": "Hatch Memorial Shell",
+    "category": "entertainment",
+    "area": "Back Bay",
+    "address": null,
+    "lat": 42.3573,
+    "lng": -71.0737,
+    "price": "free",
+    "description": "The outdoor band shell on the Esplanade, best known for the Boston Pops' Fourth of July concert. Through the summer it hosts free concerts, movies, and community events. Bring a blanket and get there early to claim a spot on the Oval Lawn. Arlington (Green) and Charles/MGH (Red) are the closest stops.",
+    "tags": [
+      "music",
+      "waterfront",
+      "budget",
+      "family"
+    ],
+    "website": "https://esplanade.org/projects-programs/hatch-shell/",
+    "sources": [
+      "https://esplanade.org/projects-programs/hatch-shell/",
+      "https://www.mass.gov/news/healey-driscoll-administration-completes-35-million-in-improvements-at-castle-island-hatch-shell-ahead-of-nations-250th-anniversary",
+      "https://www.meetboston.com/blog/post/hatch-shell-concerts-2026/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "mapparium",
+    "name": "Mapparium",
+    "category": "attraction",
+    "area": "Back Bay",
+    "address": "210 Massachusetts Ave, Boston, MA 02115",
+    "lat": 42.3452,
+    "lng": -71.0864,
+    "price": "$",
+    "description": "A three-story stained-glass globe inside the Mary Baker Eddy Library. You walk across a glass bridge through the middle of it, and the map shows the world's borders as they stood in the 1930s. The curved glass carries sound strangely, so a whisper at one end is easy to hear at the other. The atrium is open daily, and the closest stops are Symphony (Green E) and Hynes.",
+    "tags": [
+      "rainy-day",
+      "hidden-gem",
+      "photo-spot",
+      "family"
+    ],
+    "website": "https://www.marybakereddylibrary.org",
+    "sources": [
+      "https://www.marybakereddylibrary.org/visit/",
+      "https://en.wikipedia.org/wiki/Mapparium",
+      "https://timeout.com/boston/attractions/the-mapparium"
+    ],
+    "verified": true
+  },
+  {
+    "id": "symphony-hall",
+    "name": "Symphony Hall",
+    "category": "entertainment",
+    "area": "Fenway",
+    "address": "301 Massachusetts Ave, Boston, MA 02115",
+    "lat": 42.3428,
+    "lng": -71.0857,
+    "price": "$$$",
+    "description": "Home of the Boston Symphony Orchestra and the Boston Pops since 1900. Physicist Wallace Sabine advised on the design, which is why the acoustics are so famous. If you don't want to pay for a concert, free walk-up building tours meet in the box office lobby on Mass Ave. Take the Green Line E to Symphony.",
+    "tags": [
+      "music",
+      "historic",
+      "date-idea",
+      "rainy-day"
+    ],
+    "website": "https://www.bso.org",
+    "sources": [
+      "https://bso.org/symphony-hall/visit",
+      "https://theclio.com/entry/68347",
+      "https://www.wbur.org/news/2025/10/10/boston-symphony-hall-125-anniversay"
+    ],
+    "verified": true
+  },
+  {
+    "id": "museum-of-fine-arts-boston",
+    "name": "Museum of Fine Arts, Boston",
+    "category": "museum",
+    "area": "Fenway",
+    "address": "465 Huntington Ave, Boston, MA 02115",
+    "lat": 42.3394,
+    "lng": -71.0942,
+    "price": "$$",
+    "description": "Boston's big encyclopedic art museum, with strong Egyptian, Japanese, and American wings plus the Art of the Americas galleries. Adult admission is $30. It's closed Tuesdays and open until 10pm Thursday and Friday, which are the calmer times to go. Take the Green Line E to the Museum of Fine Arts stop.",
+    "tags": [
+      "art",
+      "rainy-day",
+      "date-idea",
+      "family"
+    ],
+    "website": "https://www.mfa.org",
+    "sources": [
+      "https://www.mfa.org/visit",
+      "https://en.wikipedia.org/wiki/Museum_of_Fine_Arts,_Boston"
+    ],
+    "verified": true
+  },
+  {
+    "id": "bleacher-bar",
+    "name": "Bleacher Bar",
+    "category": "bar",
+    "area": "Fenway",
+    "address": "82A Lansdowne St, Boston, MA 02215",
+    "lat": 42.347044,
+    "lng": -71.096714,
+    "price": "$$",
+    "description": "A bar built into a former batting cage under Fenway's bleachers, with a window that looks straight out onto center field. You get in from Lansdowne Street, so you don't need a game ticket. On non-game days you can see the whole empty park. Expect lines on game days, and walk over from Kenmore.",
+    "tags": [
+      "hidden-gem",
+      "late-night",
+      "student-favorite"
+    ],
+    "website": "https://www.bleacherbarboston.com",
+    "sources": [
+      "https://www.bleacherbarboston.com",
+      "https://www.bu.edu/bhr/2015/09/15/the-bleacher-bar-at-fenway-park-transforming-a-former-indoor-batting-cage-into-a-unique-eatery-and-bar",
+      "https://www.frommers.com/destinations/boston/nightlife/bleacher-bar"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "wallys-cafe-jazz-club",
+    "name": "Wally's Cafe Jazz Club",
+    "category": "entertainment",
+    "area": "South End",
+    "address": "427 Massachusetts Ave, Boston, MA 02118",
+    "lat": 42.340674,
+    "lng": -71.082289,
+    "price": "$",
+    "description": "A small family-run jazz club that has been going since 1947, with live music every night of the year. The early jam sessions (Tuesday to Saturday, 7 to 9pm) are where Berklee students sit in, and the night sets run until midnight. It's cramped and loud, which is part of the appeal. Take the Orange Line to Mass Ave.",
+    "tags": [
+      "music",
+      "late-night",
+      "historic",
+      "student-favorite"
+    ],
+    "website": "https://www.wallyscafe.com",
+    "sources": [
+      "https://www.wallyscafe.com",
+      "https://en.wikipedia.org/wiki/Wally%27s_Cafe",
+      "https://news.northeastern.edu/2025/01/07/faculty-staff/one-place-to-visit-boston-wallys-cafe"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "flour-bakery-cafe-south-end",
+    "name": "Flour Bakery + Cafe (South End)",
+    "category": "cafe",
+    "area": "South End",
+    "address": "1595 Washington St, Boston, MA 02118",
+    "lat": 42.338333,
+    "lng": -71.074578,
+    "price": "$",
+    "description": "Joanne Chang opened her first Flour here in 2000. Get the sticky bun or a breakfast sandwich in the morning, or come at lunch for a sandwich and a cookie. Weekend mornings get busy, so order ahead on the app. The Silver Line stops nearby at Washington St @ E Newton.",
+    "tags": [
+      "food",
+      "student-favorite",
+      "budget"
+    ],
+    "website": "https://flourbakery.com",
+    "sources": [
+      "https://flourbakery.com/bakeries",
+      "https://www.timeout.com/boston/restaurants/flour-bakery-cafe"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "judson-b-coit-observatory",
+    "name": "Judson B. Coit Observatory",
+    "category": "activity",
+    "area": "Fenway",
+    "address": "725 Commonwealth Ave, Boston, MA 02215",
+    "lat": 42.350283,
+    "lng": -71.105577,
+    "price": "free",
+    "description": "Boston University's rooftop observatory runs free public stargazing nights on most clear Wednesdays. It starts at 7:30pm in fall and winter and 8:30pm in spring and summer. Free tickets go up on Thursdays and go fast. Late arrivals aren't admitted, and there's no disabled access. Dress warmly and take the Green Line B to BU Central.",
+    "tags": [
+      "science",
+      "budget",
+      "date-idea",
+      "hidden-gem"
+    ],
+    "website": "https://www.bu.edu/astronomy/community/open-night-observatory/faq-and-contact-form/",
+    "sources": [
+      "https://www.bu.edu/astronomy/community/open-night-observatory/faq-and-contact-form/",
+      "https://en.wikipedia.org/wiki/Judson_B._Coit_Observatory",
+      "https://bostonuncovered.com/bu-observatory-stargazing-night-astronomy/"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "institute-of-contemporary-art-boston",
+    "name": "Institute of Contemporary Art Boston",
+    "category": "museum",
+    "area": "Seaport",
+    "address": "25 Harbor Shore Drive, Boston, MA 02210",
+    "lat": 42.352843,
+    "lng": -71.042857,
+    "price": "$$",
+    "description": "A glass-and-steel building cantilevered over the harbor, with rotating contemporary shows and a big glass seat-step room facing the water. Go on a Thursday after 5 pm, when entry is free (book a timed ticket ahead). Visitors 18 and under always get in free. Take the Silver Line to Courthouse.",
+    "tags": [
+      "art",
+      "waterfront",
+      "rainy-day",
+      "date-idea"
+    ],
+    "website": "https://www.icaboston.org",
+    "sources": [
+      "https://www.icaboston.org/visit/",
+      "https://en.wikipedia.org/wiki/Institute_of_Contemporary_Art,_Boston"
+    ],
+    "verified": true
+  },
+  {
+    "id": "boston-tea-party-ships-museum",
+    "name": "Boston Tea Party Ships & Museum",
+    "category": "museum",
+    "area": "Seaport",
+    "address": "306 Congress St, Boston, MA 02210",
+    "lat": 42.352199,
+    "lng": -71.051304,
+    "price": "$$",
+    "description": "An interactive, actor-led tour on the Congress Street Bridge. You board replica ships and toss a crate of tea into Fort Point Channel. It's corny in the best way and great with kids. Book a time slot online, and walk over from South Station.",
+    "tags": [
+      "historic",
+      "family",
+      "waterfront"
+    ],
+    "website": "https://www.bostonteapartyship.com",
+    "sources": [
+      "https://www.bostonteapartyship.com",
+      "https://www.aaa.com/tripcanvas/attraction/boston-tea-party-ships-and-museum-VA15427"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "boston-childrens-museum",
+    "name": "Boston Children's Museum",
+    "category": "museum",
+    "area": "Seaport",
+    "address": "308 Congress St, Boston, MA 02210",
+    "lat": 42.351867,
+    "lng": -71.049579,
+    "price": "$$",
+    "description": "Hands-on exhibits for younger kids: a bubbles room, a climbing structure, a building zone and a real Japanese house from Kyoto, all in an old wharf warehouse on Fort Point Channel. Closed Tuesdays. Buy tickets in advance and look for the $1 Sunday-afternoon slots. Walk from South Station.",
+    "tags": [
+      "family",
+      "rainy-day",
+      "waterfront"
+    ],
+    "website": "https://bostonchildrensmuseum.org",
+    "sources": [
+      "https://bostonchildrensmuseum.org/visit/",
+      "https://en.wikipedia.org/wiki/Boston_Children%27s_Museum"
+    ],
+    "verified": true
+  },
+  {
+    "id": "the-lawn-on-d",
+    "name": "The Lawn on D",
+    "category": "park",
+    "area": "Seaport",
+    "address": "420 D St, Boston, MA 02210",
+    "lat": 42.343053,
+    "lng": -71.04601,
+    "price": "free",
+    "description": "A seasonal outdoor lawn run by the convention center, with lawn games, glowing swings, food and drink, and live music on summer evenings. Check the calendar first, because some days are booked for private events. It's right by the Silver Line World Trade Center stop.",
+    "tags": [
+      "family",
+      "date-idea",
+      "music"
+    ],
+    "website": "https://www.signatureboston.com/lawn-on-d",
+    "sources": [
+      "https://www.signatureboston.com/lawn-on-d",
+      "https://www.bostoncentral.com/events/seasonalfun/p88287.php"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "boston-fire-museum",
+    "name": "Boston Fire Museum",
+    "category": "museum",
+    "area": "Seaport",
+    "address": "344 Congress St, Boston, MA 02210",
+    "lat": 42.35075,
+    "lng": -71.048944,
+    "price": "free",
+    "description": "Antique fire engines and firefighting gear inside an 1891 Romanesque firehouse in Fort Point, run by volunteers. It's only open Saturdays, 10 am to 4 pm, and admission is free (donations welcome). Pair it with the Children's Museum or Tea Party Ships down the block.",
+    "tags": [
+      "hidden-gem",
+      "historic",
+      "family",
+      "budget"
+    ],
+    "website": "https://www.bostonsparks.com/boston-fire-museum",
+    "sources": [
+      "https://www.bostonsparks.com/boston-fire-museum",
+      "https://en.wikipedia.org/wiki/Congress_Street_Fire_Station"
+    ],
+    "verified": true
+  },
+  {
+    "id": "cocorico",
+    "name": "Cocorico",
+    "category": "cafe",
+    "area": "Seaport",
+    "address": "450 Summer St, Boston, MA 02210",
+    "lat": 42.347003,
+    "lng": -71.042622,
+    "price": "$",
+    "description": "A French-style bakery counter in the lobby of the Omni Seaport hotel, serving croissants, pain au chocolat, sandwiches and specialty coffee. Expect a line on weekend mornings. In winter, try a seasonal latte or hot chocolate. Take the Silver Line to World Trade Center.",
+    "tags": [
+      "food",
+      "rainy-day"
+    ],
+    "website": "https://www.omnihotels.com/hotels/boston-seaport/dining/cocorico",
+    "sources": [
+      "https://www.omnihotels.com/hotels/boston-seaport/dining/cocorico",
+      "https://www.bostonglobe.com/2024/12/03/arts/seaport-latte-snowport-hot-drinks/"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "wang-theatre",
+    "name": "Wang Theatre",
+    "category": "entertainment",
+    "area": "Downtown",
+    "address": "270 Tremont St, Boston, MA 02116",
+    "lat": 42.35028,
+    "lng": -71.06472,
+    "price": "$$$",
+    "description": "The Boch Center's grand 1920s movie palace, with gilded ceilings and chandeliers. It now books touring musicals, comedians, concerts and the holiday ballet. Get there a little early to look around the lobby. Take the Green Line to Boylston or the Orange Line to Chinatown.",
+    "tags": [
+      "music",
+      "date-idea",
+      "historic"
+    ],
+    "website": "https://www.bochcenter.org",
+    "sources": [
+      "https://www.bochcenter.org",
+      "https://en.wikipedia.org/wiki/Wang_Theatre"
+    ],
+    "verified": true
+  },
+  {
+    "id": "chinatown-gate",
+    "name": "Chinatown Gate",
+    "category": "historic-site",
+    "area": "Chinatown",
+    "address": "Beach St & Surface Rd, Boston, MA 02111",
+    "lat": 42.35111,
+    "lng": -71.05972,
+    "price": "free",
+    "description": "A traditional paifang gate, guarded by two stone lions, at the Beach Street entrance to Chinatown. It was a gift from Taiwan in 1982, and its inscription is a Sun Yat-sen saying about the world belonging to everyone. Snap a photo, then walk under it down Beach Street for dumplings and bakeries. Take the Orange Line to Chinatown.",
+    "tags": [
+      "photo-spot",
+      "historic",
+      "budget"
+    ],
+    "website": null,
+    "sources": [
+      "https://en.wikipedia.org/wiki/China_Trade_Gate",
+      "https://en.wikipedia.org/wiki/Chinatown,_Boston",
+      "https://www.tclf.org/landscapes/boston-chinatown-park"
+    ],
+    "verified": false
+  },
+  {
+    "id": "south-street-diner",
+    "name": "South Street Diner",
+    "category": "restaurant",
+    "area": "Chinatown",
+    "address": "178 Kneeland St, Boston, MA 02111",
+    "lat": 42.34977,
+    "lng": -71.05763,
+    "price": "$$",
+    "description": "A 1947 Worcester-built dining car in the Leather District, open around the clock. Order pancakes or a burger with fries after a late night out. It's busiest roughly 1 to 4 am. It's a short walk from South Station.",
+    "tags": [
+      "late-night",
+      "student-favorite",
+      "historic"
+    ],
+    "website": "https://www.southstreetdiner.com",
+    "sources": [
+      "https://www.southstreetdiner.com",
+      "https://en.wikipedia.org/wiki/South_Street_Diner",
+      "https://www.timeout.com/boston/restaurants/south-street-diner"
+    ],
+    "verified": true
+  },
+  {
+    "id": "boston-harborwalk-seaport",
+    "name": "Boston Harborwalk (Seaport)",
+    "category": "activity",
+    "area": "Seaport",
+    "address": null,
+    "lat": 42.352843,
+    "lng": -71.042857,
+    "price": "free",
+    "description": "A public walkway along the shoreline, about 43 miles long. The Seaport stretch loops around Fan Pier past the ICA and the federal courthouse, with benches and views of the downtown skyline. Walk it at sunset, from Fort Point Channel out toward Pier 4. Take the Silver Line to Courthouse.",
+    "tags": [
+      "waterfront",
+      "photo-spot",
+      "budget",
+      "date-idea"
+    ],
+    "website": "https://www.bostonharbornow.org/what-we-do/explore/harborwalk/",
+    "sources": [
+      "https://www.bostonharbornow.org/what-we-do/explore/harborwalk/",
+      "https://en.wikipedia.org/wiki/Boston_Harborwalk"
+    ],
+    "verified": true
+  },
+  {
+    "id": "john-f-kennedy-presidential-library-and-museum",
+    "name": "John F. Kennedy Presidential Library and Museum",
+    "category": "museum",
+    "area": "Dorchester",
+    "address": "Columbia Point, Boston, MA 02125",
+    "lat": 42.3158917,
+    "lng": -71.0340861,
+    "price": "$$",
+    "description": "I.M. Pei's glass-and-concrete tribute to JFK sits at the tip of Columbia Point, with exhibits that walk through the 1960 campaign, the Cuban Missile Crisis and the space race. Save time for the soaring glass pavilion facing the harbor. Take the Red Line to JFK/UMass, then the free shuttle, and pair it with the Commonwealth Museum next door.",
+    "tags": [
+      "historic",
+      "rainy-day",
+      "waterfront",
+      "family"
+    ],
+    "website": "https://www.jfklibrary.org",
+    "sources": [
+      "https://www.archives.gov/presidential-libraries/visit/kennedy.html",
+      "https://www.cbsnews.com/boston/news/jfk-library-reopening-free-admission",
+      "https://en.wikipedia.org/wiki/John_F._Kennedy_Presidential_Library_and_Museum"
+    ],
+    "verified": true
+  },
+  {
+    "id": "commonwealth-museum",
+    "name": "Commonwealth Museum",
+    "category": "museum",
+    "area": "Dorchester",
+    "address": "220 Morrissey Blvd, Boston, MA 02125",
+    "lat": 42.3141,
+    "lng": -71.0349,
+    "price": "free",
+    "description": "A small, free museum inside the Massachusetts Archives building. Its treasures gallery holds original state founding documents, including the Massachusetts Bay charters and the state constitution. It's weekdays only and you can see it in under an hour, so tack it onto a JFK Library visit next door (Red Line to JFK/UMass).",
+    "tags": [
+      "historic",
+      "budget",
+      "hidden-gem",
+      "rainy-day"
+    ],
+    "website": "https://www.sec.state.ma.us/mus/visit-us.html",
+    "sources": [
+      "https://www.sec.state.ma.us/mus/visit-us.html",
+      "https://www.bostonglobe.com/lifestyle/travel/2016/10/13/the-commonwealth-museum-hidden-gem/ZNBj3VEkRIJRoPFn0j2QiJ/story.html",
+      "https://en.wikipedia.org/wiki/Massachusetts_Archives"
+    ],
+    "verified": true
+  },
+  {
+    "id": "dorchester-brewing-company",
+    "name": "Dorchester Brewing Company",
+    "category": "bar",
+    "area": "Dorchester",
+    "address": "1250 Massachusetts Ave, Boston, MA 02125",
+    "lat": 42.32194,
+    "lng": -71.0625,
+    "price": "$",
+    "description": "A big, busy taproom near South Bay with a glassed-in rooftop beer hall and deck upstairs. M&M BBQ runs the kitchen, so get brisket or ribs with your pint. Parking is free, which is rare in Boston, and the Museum of Bad Art hangs on the taproom walls.",
+    "tags": [
+      "student-favorite",
+      "date-idea",
+      "music"
+    ],
+    "website": "https://dorchesterbrewing.com",
+    "sources": [
+      "https://dorchesterbrewing.com",
+      "https://www.dotnews.com/?p=53321",
+      "https://www.museumofbadart.org/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "the-ice-creamsmith",
+    "name": "The Ice Creamsmith",
+    "category": "dessert",
+    "area": "Dorchester",
+    "address": "2295 Dorchester Ave, Boston, MA 02124",
+    "lat": 42.272431,
+    "lng": -71.068115,
+    "price": "$",
+    "description": "A family-run Lower Mills scoop shop that has made small-batch ice cream on site since 1976. It's seasonal, usually open from March 1 to around Thanksgiving, and it also sells ice cream cakes and pies. It's a short walk from the Mattapan trolley's Milton stop, and the Neponset River is right nearby.",
+    "tags": [
+      "budget",
+      "family",
+      "hidden-gem"
+    ],
+    "website": "https://www.icecreamsmith.com",
+    "sources": [
+      "https://www.dotnews.com/2025/legacy-frozen-treats-lower-mills-ice-creamsmith-earns-city-business/",
+      "https://boston25news.com/news/local/wait-is-over-popular-lower-mills-ice-cream-shop-opens-2025-season/6PAVMOBECVBZ7BX4CSUQAU5C34",
+      "https://bostonmagazine.com/?p=2533724"
+    ],
+    "verified": false,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "franklin-park-zoo",
+    "name": "Franklin Park Zoo",
+    "category": "attraction",
+    "area": "Dorchester",
+    "address": "1 Franklin Park Rd, Boston, MA 02121",
+    "lat": 42.3052,
+    "lng": -71.0891,
+    "price": "$$",
+    "description": "A 72-acre zoo inside Franklin Park, run by Zoo New England. Highlights include the Tropical Forest gorillas, the Masai giraffes and the new African Penguin Coast. It closes at 4pm in the cooler months, so arrive early. Book ahead online, since ticket prices go up closer to your date.",
+    "tags": [
+      "family",
+      "nature",
+      "rainy-day"
+    ],
+    "website": "https://www.zoonewengland.org/franklin-park-zoo/",
+    "sources": [
+      "https://www.zoonewengland.org/franklin-park-zoo/",
+      "https://en.wikipedia.org/wiki/Franklin_Park_Zoo"
+    ],
+    "verified": true
+  },
+  {
+    "id": "franklin-park",
+    "name": "Franklin Park",
+    "category": "park",
+    "area": "Roxbury",
+    "address": null,
+    "lat": 42.30139,
+    "lng": -71.09444,
+    "price": "free",
+    "description": "Boston's biggest park, at about 527 acres, and the final link in Olmsted's Emerald Necklace. You'll find a public golf course, woodland trails through Long Crouch Woods and its old 1912 bear dens, Scarboro Pond, and Schoolmaster Hill with a view out to the Blue Hills. Come on a weekday morning for quiet loops, or join a weekend cross-country race.",
+    "tags": [
+      "nature",
+      "budget",
+      "hidden-gem",
+      "family"
+    ],
+    "website": "https://www.boston.gov/parks/franklin-park",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Franklin_Park_(Boston)",
+      "https://www.tclf.org/franklin-park",
+      "https://olmsted.org/olmsted-trail/jobs/franklin-park/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "jamaica-pond",
+    "name": "Jamaica Pond",
+    "category": "park",
+    "area": "Jamaica Plain",
+    "address": "507 Jamaicaway, Boston, MA 02130",
+    "lat": 42.31667,
+    "lng": -71.12028,
+    "price": "free",
+    "description": "A 68-acre kettle pond with a 1.5-mile path around it, the go-to JP spot for a sunset walk or run. In summer you can rent a sailboat or rowboat at the 1912 boathouse through Courageous Sailing. Walk over from the Green Street stop on the Orange Line, then grab coffee on Centre Street.",
+    "tags": [
+      "nature",
+      "waterfront",
+      "date-idea",
+      "photo-spot"
+    ],
+    "website": "https://www.boston.gov/parks/jamaica-pond",
+    "sources": [
+      "https://www.boston.gov/parks/jamaica-pond",
+      "https://en.wikipedia.org/wiki/Jamaica_Pond",
+      "https://tclf.org/landscapes/jamaica-pond"
+    ],
+    "verified": true
+  },
+  {
+    "id": "midnight-morning",
+    "name": "Midnight Morning",
+    "category": "cafe",
+    "area": "Roslindale",
+    "address": "14 Birch St, Boston, MA 02131",
+    "lat": 42.28682,
+    "lng": -71.129962,
+    "price": "$$",
+    "description": "An all-day spot in Roslindale Village. It's a counter-service cafe on weekday mornings, with coffee and house-made brioche donuts, and becomes a sit-down dinner and cocktail bar at night. Weekend brunch runs 10 to 4. The Roslindale Village commuter rail stop is steps away.",
+    "tags": [
+      "date-idea",
+      "hidden-gem"
+    ],
+    "website": "https://www.midnightmorning.com",
+    "sources": [
+      "https://www.midnightmorning.com",
+      "https://www.nbcboston.com/news/local/midnight-morning-opens-in-roslindale/3110209/"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "museum-of-bad-art",
+    "name": "Museum of Bad Art",
+    "category": "museum",
+    "area": "Dorchester",
+    "address": "1250 Massachusetts Ave, Boston, MA 02125",
+    "lat": 42.32194,
+    "lng": -71.0625,
+    "price": "free",
+    "description": "A gleefully earnest collection of art \"too bad to be ignored,\" now hung on the walls of Dorchester Brewing's taproom. It's free and open whenever the taproom is, from 11:30 daily. Read the curators' wall labels, which are half the fun. No one under 21 after 6pm on Fridays and Saturdays.",
+    "tags": [
+      "art",
+      "hidden-gem",
+      "budget",
+      "date-idea"
+    ],
+    "website": "https://www.museumofbadart.org",
+    "sources": [
+      "https://www.museumofbadart.org/",
+      "https://en.wikipedia.org/wiki/Museum_of_Bad_Art",
+      "https://bostonmagazine.com/?p=2705620"
+    ],
+    "verified": true
+  },
+  {
+    "id": "harvard-art-museums",
+    "name": "Harvard Art Museums",
+    "category": "museum",
+    "area": "Cambridge",
+    "address": "32 Quincy Street, Cambridge, MA 02138",
+    "lat": 42.3742,
+    "lng": -71.1147,
+    "price": "free",
+    "description": "Three collections under one Renzo Piano glass roof: the Fogg, the Busch-Reisinger (German and Central European art) and the Sackler (Asian and ancient art). Admission is free, it's open Tuesday through Sunday 10–5, and on the last Thursday of most months it stays open until 9pm. Five minutes' walk from Harvard station on the Red Line.",
+    "tags": [
+      "art",
+      "rainy-day",
+      "budget",
+      "student-favorite"
+    ],
+    "website": "https://harvardartmuseums.org",
+    "sources": [
+      "https://harvardartmuseums.org/contact-us",
+      "https://harvardartmuseums.org/policies/hours-closings",
+      "https://en.wikipedia.org/wiki/Harvard_Art_Museums"
+    ],
+    "verified": true
+  },
+  {
+    "id": "harvard-museum-of-natural-history",
+    "name": "Harvard Museum of Natural History",
+    "category": "museum",
+    "area": "Cambridge",
+    "address": "26 Oxford Street, Cambridge, MA 02138",
+    "lat": 42.3784,
+    "lng": -71.1156,
+    "price": "$$",
+    "description": "Go for the Glass Flowers, thousands of botanically exact Blaschka glass models of plants, then find the Kronosaurus skeleton and the whale hanging from the ceiling. Your ticket also gets you into the Peabody Museum next door. Massachusetts residents get in free on Sunday mornings and Wednesday afternoons with proof of address.",
+    "tags": [
+      "science",
+      "family",
+      "rainy-day"
+    ],
+    "website": "https://www.hmnh.harvard.edu",
+    "sources": [
+      "https://www.hmnh.harvard.edu/news",
+      "https://en.wikipedia.org/wiki/Harvard_Museum_of_Natural_History",
+      "https://harvardsquare.com/places/harvard-museum-of-natural-history/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "peabody-museum-of-archaeology-ethnology",
+    "name": "Peabody Museum of Archaeology & Ethnology",
+    "category": "museum",
+    "area": "Cambridge",
+    "address": "11 Divinity Avenue, Cambridge, MA 02138",
+    "lat": 42.3782,
+    "lng": -71.1148,
+    "price": "$$",
+    "description": "Founded in 1866 and one of the oldest anthropology museums in the world, it has Maya casts from Copán, Native North American collections and Pacific featherwork. It connects inside to the Harvard Museum of Natural History, and one ticket covers both, so plan a long afternoon.",
+    "tags": [
+      "historic",
+      "rainy-day",
+      "family"
+    ],
+    "website": "https://peabody.harvard.edu",
+    "sources": [
+      "https://peabody.harvard.edu/news/2026/06/peabody-museum-admission-rates-increase-july-1-2026",
+      "https://en.wikipedia.org/wiki/Peabody_Museum_of_Archaeology_and_Ethnology"
+    ],
+    "verified": true
+  },
+  {
+    "id": "mr-bartleys-burger-cottage",
+    "name": "Mr. Bartley's Burger Cottage",
+    "category": "restaurant",
+    "area": "Cambridge",
+    "address": "1246 Massachusetts Ave, Cambridge, MA 02138",
+    "lat": 42.3725,
+    "lng": -71.1162,
+    "price": "$$",
+    "description": "A cramped, loud Harvard Square burger joint that has been across from Harvard Yard since 1960. The long menu of burgers is named after politicians and celebrities. Get a burger with sweet potato fries and a frappe, and expect a line at lunch during the school year.",
+    "tags": [
+      "student-favorite",
+      "historic",
+      "food"
+    ],
+    "website": "https://www.mrbartley.com",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Mr._Bartley%27s_Burger_Cottage",
+      "https://cambridgeusa.org/listings/mr-bartleys-burger-cottage/",
+      "https://www.thecrimson.com/article/2025/2/6/mertens-harvard-square-taqueria-trifecta/"
+    ],
+    "verified": false
+  },
+  {
+    "id": "graffiti-alley",
+    "name": "Graffiti Alley",
+    "category": "photo-spot",
+    "area": "Cambridge",
+    "address": "565-567 Massachusetts Ave, Cambridge, MA 02139",
+    "lat": 42.364906,
+    "lng": -71.102286,
+    "price": "free",
+    "description": "Officially Richard B. Modica Way, this short legal-graffiti alley off Mass Ave in Central Square gets repainted constantly, so it looks different every time you go. It's open to walk through around the clock and sits under a colored canopy. Come in the daytime to watch artists at work, then grab food nearby. Central station on the Red Line is a block away.",
+    "tags": [
+      "photo-spot",
+      "art",
+      "budget",
+      "hidden-gem"
+    ],
+    "website": null,
+    "sources": [
+      "https://www.cambridgema.gov/digital/Stories/2024/thecambridgelifefall2024/photoofgraffitialleyselectedfor2024residentparkingpermitsticker",
+      "https://en.wikipedia.org/wiki/Modica_Way",
+      "https://www.bostonglobe.com/2021/11/29/metro/cambridges-central-square-very-public-canvas-gets-clean-slate"
+    ],
+    "verified": true,
+    "notes": "coordinates from OpenStreetMap (Richard B. \"Rico\" Modica Way)"
+  },
+  {
+    "id": "kendall-square-roof-garden-urban-park",
+    "name": "Kendall Square Roof Garden (Urban Park)",
+    "category": "park",
+    "area": "Cambridge",
+    "address": "90 Broadway, Cambridge, MA 02142",
+    "lat": 42.363284,
+    "lng": -71.08681,
+    "price": "free",
+    "description": "A public garden on top of the Kendall Center Green Garage, with lawn, plantings, a pickleball court and views over Kendall toward Boston. Take the garage elevator to 'R' or use the stairs on Main Street, and it's a nice spot for a takeout lunch. It's a minute from Kendall/MIT station on the Red Line.",
+    "tags": [
+      "hidden-gem",
+      "budget",
+      "photo-spot",
+      "nature"
+    ],
+    "website": "https://kendallsquare.org/kendalls-urban-park-roof-garden/",
+    "sources": [
+      "https://kendallsquare.org/kendalls-urban-park-roof-garden/",
+      "https://cambridgeusa.org/listings/urban-park-roof-garden/",
+      "https://www.cambridgeredevelopment.org/in-the-news/kendall-headhouse-is-open-press-release"
+    ],
+    "verified": true,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "scullers-jazz-club",
+    "name": "Scullers Jazz Club",
+    "category": "entertainment",
+    "area": "Allston",
+    "address": "400 Soldiers Field Road, Boston, MA 02134",
+    "lat": 42.36,
+    "lng": -71.1186,
+    "price": "$$",
+    "description": "A small, low-key jazz room on the ground floor of the DoubleTree Suites by Hilton on Soldiers Field Road. It has been booking touring and local jazz, soul and R&B acts since 1989, and the window seats look out on the Charles. Buy tickets ahead for well-known names.",
+    "tags": [
+      "music",
+      "date-idea",
+      "waterfront"
+    ],
+    "website": "https://www.scullersjazz.com",
+    "sources": [
+      "https://www.scullersjazz.com",
+      "https://en.wikipedia.org/wiki/Scullers_Jazz_Club"
+    ],
+    "verified": true
+  },
+  {
+    "id": "looney-tunes-records",
+    "name": "Looney Tunes Records",
+    "category": "shopping",
+    "area": "Allston",
+    "address": "16 Harvard Ave, Allston, MA 02134",
+    "lat": 42.355187,
+    "lng": -71.132388,
+    "price": "$",
+    "description": "A basement shop packed with used vinyl, run by Pat McGrath, who has been selling records in Boston since the early 1980s. Rock fills the middle bins and jazz covers the back wall. Ask him about what you're holding, because he usually knows the story. It's a short walk from the Harvard Ave stop on the Green Line B branch.",
+    "tags": [
+      "music",
+      "hidden-gem",
+      "student-favorite"
+    ],
+    "website": null,
+    "sources": [
+      "https://binj.news/2025/10/01/sounds-etched-in-plastic-to-nourish-souls-and-free-minds-at-looney-tunes/",
+      "https://bostonhassle.com/looney-tunes-records-reopens-in-allston/",
+      "https://wers.org/boson-record-stores/"
+    ],
+    "verified": false,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "charles-river-speedway",
+    "name": "Charles River Speedway",
+    "category": "shopping",
+    "area": "Brighton",
+    "address": "525 Western Ave, Brighton, MA 02135",
+    "lat": 42.361597,
+    "lng": -71.144685,
+    "price": "$$",
+    "description": "The old 1899 Speedway headquarters buildings, turned into a courtyard of small food and drink spots. Notch Brewing is the anchor, and food stalls and pop-ups rotate. Go on a warm evening for a beer and tacos at the courtyard picnic tables, and look out for the Brighton Bazaar night markets.",
+    "tags": [
+      "food-hall",
+      "historic",
+      "date-idea"
+    ],
+    "website": "https://www.charlesriverspeedway.com",
+    "sources": [
+      "https://www.charlesriverspeedway.com",
+      "https://en.wikipedia.org/wiki/Charles_River_Speedway"
+    ],
+    "verified": false,
+    "notes": "coordinates geocoded from address via OpenStreetMap"
+  },
+  {
+    "id": "larz-anderson-auto-museum",
+    "name": "Larz Anderson Auto Museum",
+    "category": "museum",
+    "area": "Brookline",
+    "address": "15 Newton Street, Brookline, MA 02445",
+    "lat": 42.3106,
+    "lng": -71.1348,
+    "price": "$$",
+    "description": "Billed as the oldest motorcar collection in the US, it's housed in an 1888 carriage house built to look like a French château, with early cars such as an 1899 Winton. It's open Tuesday through Sunday 10–3, and summer lawn events bring a different car club most weekends. Afterward, walk up the hill in Larz Anderson Park for a view of the Boston skyline.",
+    "tags": [
+      "family",
+      "historic",
+      "rainy-day"
+    ],
+    "website": "https://www.larzanderson.org",
+    "sources": [
+      "https://www.larzanderson.org/contactus",
+      "https://en.wikipedia.org/wiki/Larz_Anderson_Auto_Museum",
+      "https://www.brooklinema.gov/Facility/Details/Larz-Anderson-Park-5"
+    ],
+    "verified": true
+  },
+  {
+    "id": "mcmullen-museum-of-art",
+    "name": "McMullen Museum of Art",
+    "category": "museum",
+    "area": "Brighton",
+    "address": "2101 Commonwealth Avenue, Boston, MA 02135",
+    "lat": 42.3352,
+    "lng": -71.1696,
+    "price": "free",
+    "description": "Boston College's art museum, in a converted mansion on the Brighton campus. It puts on large, well-researched loan exhibitions, and admission is free. Hours are weekdays 10–5 and weekends noon–5, with free parking except on home football game days. Take the Green Line B branch to the end of the line.",
+    "tags": [
+      "art",
+      "budget",
+      "rainy-day",
+      "hidden-gem"
+    ],
+    "website": "https://mcmullenmuseum.bc.edu",
+    "sources": [
+      "https://mcmullenmuseum.bc.edu/visit",
+      "https://en.wikipedia.org/wiki/McMullen_Museum_of_Art"
+    ],
+    "verified": true
+  },
+  {
+    "id": "harvard-yard",
+    "name": "Harvard Yard",
+    "category": "photo-spot",
+    "area": "Cambridge",
+    "address": "Massachusetts Ave & Peabody St, Cambridge, MA 02138",
+    "lat": 42.3745,
+    "lng": -71.1172,
+    "price": "free",
+    "description": "Harvard's original campus: brick dorms, Massachusetts Hall from 1720, the John Harvard statue, and Widener Library facing Memorial Church across the main lawn. Enter through Johnston Gate from Harvard Square. Free student-led tours start at the Smith Campus Center, and you have to register for them in advance. Early morning or a fall afternoon gives the best light.",
+    "tags": [
+      "photo-spot",
+      "historic",
+      "budget",
+      "student-favorite"
+    ],
+    "website": "https://www.harvard.edu/visit/",
+    "sources": [
+      "https://www.harvard.edu/visit/tours/",
+      "https://en.wikipedia.org/wiki/Harvard_Yard"
+    ],
+    "verified": true
+  },
+  {
+    "id": "walden-pond-state-reservation",
+    "name": "Walden Pond State Reservation",
+    "category": "park",
+    "area": "Concord",
+    "address": "915 Walden St, Concord, MA 01742",
+    "lat": 42.4392,
+    "lng": -71.3397,
+    "price": "$",
+    "description": "Thoreau's pond is a clear kettle lake with a shaded loop trail around the shore. There is a replica of his cabin by the visitor center, and the swimming is great on summer mornings. Get there early on hot weekends, because the state closes the whole park once the lot fills.",
+    "tags": [
+      "day-trip",
+      "nature",
+      "historic",
+      "waterfront"
+    ],
+    "website": "https://www.mass.gov/locations/walden-pond-state-reservation",
+    "sources": [
+      "https://www.mass.gov/locations/walden-pond-state-reservation",
+      "https://en.wikipedia.org/wiki/Walden_Pond",
+      "https://www.bu.edu/articles/2018/a-visit-to-walden-pond/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "concord-museum",
+    "name": "Concord Museum",
+    "category": "museum",
+    "area": "Concord",
+    "address": "53 Cambridge Turnpike, Concord, MA 01742",
+    "lat": 42.457694,
+    "lng": -71.342139,
+    "price": "$$",
+    "description": "This is the place to get the backstory of Concord in one stop: Revolutionary War artifacts, Thoreau's belongings from Walden, and Emerson's study rebuilt with his original furniture. It's a short walk from the town center, and an easy pairing with the North Bridge or Walden Pond. Fall hours are Tuesday to Sunday, 10 to 4.",
+    "tags": [
+      "day-trip",
+      "historic",
+      "rainy-day",
+      "books"
+    ],
+    "website": "https://concordmuseum.org",
+    "sources": [
+      "https://concordmuseum.org/visit/",
+      "https://en.wikipedia.org/wiki/Concord_Museum",
+      "https://visitconcord.org/listings/concord-museum/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "minute-man-national-historical-park-north-bridge",
+    "name": "Minute Man National Historical Park: North Bridge",
+    "category": "historic-site",
+    "area": "Concord",
+    "address": "174 Liberty St, Concord, MA 01742",
+    "lat": 42.469,
+    "lng": -71.351,
+    "price": "free",
+    "description": "This is the wooden bridge over the Concord River where colonial militia first returned British fire in April 1775. Daniel Chester French's Minute Man statue stands at the far end. Walk up the hill to the North Bridge Visitor Center, in a 1911 brick mansion, for a short film and a view over the river. It's prettiest in early morning or fall foliage season.",
+    "tags": [
+      "day-trip",
+      "historic",
+      "photo-spot",
+      "nature"
+    ],
+    "website": "https://www.nps.gov/mima/",
+    "sources": [
+      "https://www.nps.gov/mima/planyourvisit/north-bridge-visitor-center.htm",
+      "https://en.wikipedia.org/wiki/Old_North_Bridge",
+      "https://visitconcord.org/listings/north-bridge-visitor-center/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "lexington-battle-green",
+    "name": "Lexington Battle Green",
+    "category": "historic-site",
+    "area": "Lexington",
+    "address": "Massachusetts Ave & Harrington Rd, Lexington, MA 02420",
+    "lat": 42.44944,
+    "lng": -71.23139,
+    "price": "free",
+    "description": "This triangle of grass in the center of Lexington is where the first shots of the Revolution were fired on April 19, 1775. The Minuteman statue faces down Mass Ave. The Lexington Visitors Center next door has maps, restrooms and costumed-guide walking tours. Plan for 30 to 45 minutes, then continue to Concord's North Bridge.",
+    "tags": [
+      "day-trip",
+      "historic",
+      "family",
+      "budget"
+    ],
+    "website": "https://www.tourlexington.us",
+    "sources": [
+      "https://en.wikipedia.org/wiki/Lexington_Battle_Green",
+      "https://freedomsway.org/place/lexington-green/",
+      "https://www.tourlexington.us/listing/lexington-visitors-center/"
+    ],
+    "verified": true
+  },
+  {
+    "id": "salem-witch-museum",
+    "name": "Salem Witch Museum",
+    "category": "museum",
+    "area": "Salem",
+    "address": "19 1/2 Washington Square North, Salem, MA 01970",
+    "lat": 42.5237448,
+    "lng": -70.8911625,
+    "price": "$$",
+    "description": "The show here is a narrated walk-through of the 1692 witch trials told with life-size dioramas, followed by a smaller exhibit on how the idea of a 'witch' has changed over time. Presentations start every half hour and run about an hour in total. In October, buy tickets online the night before, because same-day tickets and nearby parking both disappear fast. It sits on Salem Common, a short walk from the commuter rail station.",
+    "tags": [
+      "day-trip",
+      "historic",
+      "rainy-day",
+      "family"
+    ],
+    "website": "https://salemwitchmuseum.com",
+    "sources": [
+      "https://salemwitchmuseum.com/visit/",
+      "https://en.wikipedia.org/wiki/Salem_Witch_Museum"
+    ],
+    "verified": true
+  },
+  {
+    "id": "adams-national-historical-park",
+    "name": "Adams National Historical Park",
+    "category": "historic-site",
+    "area": "Quincy",
+    "address": "135 Adams St, Quincy, MA 02169",
+    "lat": 42.25639,
+    "lng": -71.01139,
+    "price": "$$",
+    "description": "Here you can see the birthplaces of John and John Quincy Adams and Peace Field, the family home with its own stone library. Guided tours start from the visitor center at 1250 Hancock St, right by the Quincy Center Red Line stop. Tours run May through October, first-come first-served, so arrive in the morning.",
+    "tags": [
+      "day-trip",
+      "historic",
+      "books"
+    ],
+    "website": "https://www.nps.gov/adam/",
+    "sources": [
+      "https://www.nps.gov/adam/planyourvisit/fees.htm",
+      "https://www.recreation.gov/ticket/facility/300003",
+      "https://en.wikipedia.org/wiki/Adams_National_Historical_Park"
+    ],
+    "verified": true
+  },
+  {
+    "id": "blue-hills-reservation",
+    "name": "Blue Hills Reservation",
+    "category": "park",
+    "area": "Milton",
+    "address": "1904 Canton Ave, Milton, MA 02186",
+    "lat": 42.218447,
+    "lng": -71.118708,
+    "price": "free",
+    "description": "This is the big state park on Boston's southern edge, with a web of rocky trails. The classic hike is up Great Blue Hill to the stone tower at the top, where you can see the skyline. Start at the Mass Audubon Trailside Museum on Canton Ave, which has native animals that can't be released and costs a few dollars (museum Wednesday to Sunday, 9 to 4). The trails are free.",
+    "tags": [
+      "day-trip",
+      "nature",
+      "family",
+      "photo-spot"
+    ],
+    "website": "https://www.mass.gov/locations/blue-hills-reservation",
+    "sources": [
+      "https://www.massaudubon.org/places-to-explore/wildlife-sanctuaries/blue-hills-trailside-museum",
+      "https://en.wikipedia.org/wiki/Blue_Hills_Reservation"
+    ],
+    "verified": true
+  },
+  {
+    "id": "quincy-quarries-reservation",
+    "name": "Quincy Quarries Reservation",
+    "category": "park",
+    "area": "Quincy",
+    "address": "Ricciuti Dr, Quincy, MA 02169",
+    "lat": 42.24306,
+    "lng": -71.03444,
+    "price": "free",
+    "description": "This is the old granite quarry where American industrial quarrying began. Today its graffiti-covered rock faces draw climbers and photographers. Park for free off Ricciuti Drive and follow the short paths up to the ledges. It's open dawn to dusk, and swimming is not allowed.",
+    "tags": [
+      "day-trip",
+      "hidden-gem",
+      "photo-spot",
+      "nature"
+    ],
+    "website": "https://www.mass.gov/locations/quincy-quarries-reservation",
+    "sources": [
+      "https://www.mass.gov/locations/quincy-quarries-reservation",
+      "https://en.wikipedia.org/wiki/Quincy_Quarries_Reservation"
+    ],
+    "verified": true
+  },
+  {
+    "id": "georges-island",
+    "name": "Georges Island",
+    "category": "attraction",
+    "area": "Boston Harbor",
+    "address": null,
+    "lat": 42.31944,
+    "lng": -70.92778,
+    "price": "$$",
+    "description": "This harbor island holds Fort Warren, a granite Civil War-era fort with dark tunnels, ramparts and wide water views. Take the seasonal ferry from Long Wharf and bring a picnic. Rangers lead fort tours late morning and early afternoon, and you can check the times at the island's visitor center when you land.",
+    "tags": [
+      "day-trip",
+      "historic",
+      "waterfront",
+      "family"
+    ],
+    "website": "https://www.bostonharborislands.org",
+    "sources": [
+      "https://www.mass.gov/news/dcr-boston-harbor-now-nps-and-boston-harbor-city-cruises-announce-the-return-of-ferry-service-to-georges-island-for-2026-season",
+      "https://www.nps.gov/thingstodo/fort-tours-on-georges-island.htm",
+      "https://en.wikipedia.org/wiki/Georges_Island_(Massachusetts)"
+    ],
+    "verified": true
+  },
+  {
+    "id": "stone-zoo",
+    "name": "Stone Zoo",
+    "category": "attraction",
+    "area": "Stoneham",
+    "address": "149 Pond St, Stoneham, MA 02180",
+    "lat": 42.462961,
+    "lng": -71.092947,
+    "price": "$$",
+    "description": "Zoo New England's smaller zoo is a manageable half-day with little kids, set in the Middlesex Fells woods. Tickets are cheaper when booked ahead for a set date and time, and gate prices are the highest. In October it hosts Jack-O'-Lantern Nights, which has separate tickets.",
+    "tags": [
+      "day-trip",
+      "family",
+      "nature"
+    ],
+    "website": "https://www.zoonewengland.org/stone-zoo/",
+    "sources": [
+      "https://www.zoonewengland.org/stone-zoo/",
+      "https://en.wikipedia.org/wiki/Stone_Zoo"
+    ],
+    "verified": true
+  },
+  {
+    "id": "plimoth-patuxet-museums",
+    "name": "Plimoth Patuxet Museums",
+    "category": "museum",
+    "area": "Plymouth",
+    "address": "137 Warren Ave, Plymouth, MA 02360",
+    "lat": 41.9390667,
+    "lng": -70.626025,
+    "price": "$$",
+    "description": "This living-history museum has a rebuilt 1620s English village, where role-players stay in character, and a Wampanoag Homesite staffed by Native educators who talk as themselves. Plan for at least three hours. The combination pass adds Mayflower II on the downtown waterfront, about 3 miles north. It's open daily 9 to 5 through the Sunday after Thanksgiving.",
+    "tags": [
+      "day-trip",
+      "historic",
+      "family"
+    ],
+    "website": "https://plimoth.org",
+    "sources": [
+      "https://plimoth.org/plan-your-visit/hours-tickets-directions",
+      "https://en.wikipedia.org/wiki/Plimoth_Patuxet",
+      "https://seeplymouth.com/event/plimoth-patuxet-museums-2026"
+    ],
+    "verified": true
+  },
+  {
+    "id": "plymouth-rock",
+    "name": "Plymouth Rock",
+    "category": "historic-site",
+    "area": "Plymouth",
+    "address": "79 Water St, Plymouth, MA 02360",
+    "lat": 41.958083,
+    "lng": -70.662139,
+    "price": "free",
+    "description": "The famous rock is smaller than people expect and sits under a granite portico on the waterfront in Pilgrim Memorial State Park. Treat it as a five-minute stop, then walk up Cole's Hill or along the harbor to Mayflower II. Street parking is metered from April through November.",
+    "tags": [
+      "day-trip",
+      "historic",
+      "waterfront",
+      "budget"
+    ],
+    "website": "https://www.mass.gov/locations/pilgrim-memorial-state-park",
+    "sources": [
+      "https://www.mass.gov/locations/pilgrim-memorial-state-park",
+      "https://en.wikipedia.org/wiki/Plymouth_Rock",
+      "https://seeplymouth.com/listing/plymouth-rock/"
+    ],
+    "verified": true
+  }
+]

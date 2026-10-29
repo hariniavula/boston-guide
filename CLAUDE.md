@@ -3,120 +3,167 @@
 Read fully before acting. Update **Current Status** at the end of every session.
 
 ## Overview
-A large guide to Boston and nearby areas (Harini Avula, Northeastern final project). It covers
-restaurants, cafes, museums, attractions, parks, photo spots, shopping, events, historical sites,
-activities, hidden gems, and day trips. The AI agent (you) finds places, researches them in multiple
-sources, and writes structured records. **Scale and accuracy together are the point.**
+A large, interactive guide to Boston and nearby areas (Harini Avula, Northeastern final project). It covers
+restaurants, cafes, museums, attractions, parks, photo spots, shopping, entertainment, historic sites,
+activities, hidden gems, and day trips. The AI agent (you) finds places, researches them, and adds them to
+the data. **Scale and accuracy together are the point:** aim for hundreds, then thousands, of accurate places all throughout Boston and surrounding areas.
 
-- **Deliverable:** a public static website with a filterable directory, an interactive map, themed
-  collection pages, area pages, and a page per place. Stretch goal: a digital book/PDF made from the same data.
-- **Target:** 1,500+ verified places (stretch: 3,000+). Accuracy beats volume.
+## Boston Last Call (end-of-day deals) — the main app at `/`
+Restaurants, grocery stores, cafes and bakeries post leftover food near closing time at a discount;
+customers reserve it and pick it up in the store's pickup window, paying at the counter (no online payment).
+- **Store types:** grocery, cafe-bakery ("Cafe & bakery"), restaurant. Old "cafe"/"bakery" stores are
+  converted when stores.json is loaded.
+- **Two account roles** (`"role"` in users.json): `customer` reserves deals; `owner` runs one store.
+  Older accounts without a role are customers.
+- **Owner flow:** sign up as owner → set up store (name, type, area, address, location picked on the map,
+  usual pickup window) → post items with quantity, regular price, deal price, pickup window (today only)
+  → see reservations with pickup codes → mark "Picked up" or "No-show" (puts items back on sale).
+- **Customer flow:** browse list + map (coloured dot = deals today, grey = nothing today) → Reserve 1–5
+  → get a 5-letter pickup code under "My pickups" → can cancel (items go back on sale).
+- Code: `market.py` (stores/deals/orders, all checks), routes in server.py, `public/index.html` + `app.js`.
+- Data (gitignored, created on first use): `data/stores.json`, `data/deals.json`, `data/orders.json`.
+- `python3 seed_demo.py` adds 12 demo stores (names end in "(demo)") with today's deals and owner logins
+  `demo_1`…`demo_12` (test password in that file). Ten are fictional; Farmer Horse Coffee and Stop & Shop
+  Mission Hill are real stores added at the user's request, labelled as demo listings that haven't joined.
+  Never list real businesses as if they joined.
+- The original city guide still works at `/guide.html` (`public/guide.js`), using places.json.
 
-## Architecture
-```
-discover → data/queue/candidates.jsonl → research → data/places/<slug>.json → build → site/ → deploy
-```
-- **One JSON file per place** is the source of truth. There is no database server.
-- `scripts/build_data.py` compiles the records into `site/src/data/places.json` + `places.geojson`.
-  Never edit the compiled output by hand.
-- **Stack:** Python 3.11 scripts (`jsonschema`, `requests`, `rapidfuzz`); geocoding with OSM Nominatim
-  (1 request/sec, cached); site built with Astro + Tailwind; map with Leaflet + OSM tiles + marker clustering;
-  search with Pagefind; hosting on GitHub Pages or Netlify.
+## Keep It Simple
+Plain **JavaScript + Python + JSON**. No frameworks, no build step, no npm, no pip installs.
+Python uses the standard library only. Leaflet is the only front-end library and loads from a CDN.
+Don't add tools or dependencies without asking the user.
 
-## Layout
+## Files
 ```
-data/schema/place.schema.json   data/taxonomy.json (categories, themes, areas)
-data/places/<slug>.json         data/events/<slug>.json      data/collections/<id>.json
-data/queue/candidates.jsonl     data/queue/rejected.jsonl    data/cache/geocode.json
-scripts/  new_place.py validate.py dedupe.py geocode.py stats.py build_data.py
-site/     Astro project          docs/  notes, report, accuracy log
+data/places.json      ← ALL places, one JSON array (the database)
+validate.py           ← CATEGORIES/PRICES lists, check_place(), load/save; `python3 validate.py` checks the file
+data/users.json       ← accounts (created on first sign-up; gitignored, never commit)
+server.py             ← stdlib web server: serves public/, places, account and deals API (port 8000)
+auth.py               ← password hashing, signup/login checks (with role), in-memory sessions, profile()
+market.py             ← stores, deals, reservations: load/save + validation (end-of-day deals)
+seed_demo.py          ← fictional demo stores + today's deals for testing
+data/stores.json, deals.json, orders.json  ← deals data (gitignored)
+data/uploads/         ← optional deal photos, <deal id>.jpg/png, served at /uploads/ (gitignored)
+public/index.html     ← Last Call: deals list, map, sign up (customer/owner), reserve, my pickups, my store
+public/app.js         ← deals front end
+public/guide.html     ← original city guide (filters, list, map, saved places, add a place)
+public/guide.js       ← city guide front end
+public/style.css      ← shared theme: brick red (actions), green (grocery accents), sage, parchment; serif headings
+public/logo.svg       ← app logo (bag + clock + leaf), also the favicon
+public/img/*.svg      ← placeholder food illustrations used by some demo deals
+.vscode/launch.json   ← "Run Boston Guide" (F5 in VS Code)
 ```
+Run: `python3 server.py` → http://localhost:8000
 
-## Place Record
+## Place Format
 ```json
 {
-  "id": "tatte-bakery-beacon-hill", "name": "Tatte Bakery & Cafe",
-  "category": "cafe", "tags": ["pastries", "outdoor-seating"], "themes": ["best-cafes"],
-  "area": "beacon-hill", "town": "Boston", "address": "70 Charles St, Boston, MA 02114",
-  "lat": 42.357, "lng": -71.0705, "nearest_transit": "Charles/MGH (Red Line)",
-  "price_level": 2, "price_notes": "Pastries ~$4–7", "is_free": false,
-  "hours_text": "Mon–Fri 7am–8pm", "website": "https://...",
-  "description": "Original 40–120 words.", "tips": ["..."],
-  "sources": [{"url": "https://...", "kind": "official", "accessed": "2026-10-06"}],
-  "status": "active", "confidence": "high", "last_verified": "2026-10-06",
-  "notes_internal": "Uncertainties go here, never in public fields."
+  "id": "mikes-pastry",            // slug of name, unique (server makes it from name)
+  "name": "Mike's Pastry",
+  "category": "dessert",           // one of CATEGORIES in validate.py
+  "area": "North End",             // neighborhood or town, Title Case
+  "address": "300 Hanover St, Boston, MA 02113",   // or null
+  "lat": 42.3643, "lng": -71.0543, // required; must be within the Boston/day-trip box
+  "price": "$",                    // "free" | "$" (<$15) | "$$" ($15–40) | "$$$" ($40+), per person
+  "description": "1–3 original sentences.", //not required
+  "tags": ["cannoli", "budget"],   // lowercase-hyphen words
+  "website": "https://...",        // or null
+  "verified": false,               // true only after checking official site + 1 other source
+  "sources": ["https://..."],      // optional: URLs used to verify (official first)
+  "notes": "..."                   // optional, internal: e.g. "coordinates geocoded from address via OpenStreetMap"
 }
 ```
-- `id` = slug of name + area, and it must match the filename.
-- **category** (exactly one): restaurant, cafe, bar, bakery-dessert, museum, attraction, park-nature,
-  scenic-photo, shopping, market, historical-site, performing-arts-venue, activity, tour,
-  library-bookstore, day-trip-destination.
-- **themes** (zero or more): budget, best-picture-spots, hidden-gems, date-ideas, best-cafes, day-trips,
-  rainy-day, family-friendly, student-favorites, late-night, seasonal, waterfront. Add new themes to `taxonomy.json` first.
-- **price_level:** 0 free, 1 under $15, 2 $15–35, 3 $35–70, 4 $70+ (per person, or the adult ticket price).
-- **status:** active | temporarily-closed | permanently-closed | unverified. The build only publishes `active`.
-- **confidence:** high (official site + an independent source agree) / medium / low (low means `unverified`).
-- Unknown values are `null`. Never guess.
-- Events use the same fields plus `start_date`, `end_date`, and `recurrence`. Prefer recurring annual events.
-- A collection is `{id, title, intro, criteria, items: [slugs]}`. Each item must have the matching theme.
+- **Categories:** restaurant, cafe, dessert, bar, museum, attraction, park, photo-spot, historic-site,
+  shopping, entertainment, activity. To add one, edit `CATEGORIES` in **both** validate.py and public/app.js.
+- **Useful tags** for themed browsing: budget, photo-spot, hidden-gem, date-idea, rainy-day, family,
+  day-trip, waterfront, late-night, student-favorite, freedom-trail.
+- **Areas:** Boston neighborhoods (Back Bay, Beacon Hill, North End, Downtown, Chinatown, South End, Seaport,
+  South Boston, Fenway, Jamaica Plain, Charlestown, East Boston, Allston, Brighton, Roxbury, Dorchester...),
+  nearby cities (Cambridge, Somerville, Brookline, Newton, Quincy...), and day trips (Salem, Concord,
+  Lexington, Plymouth, Rockport, Cape Cod, Providence, Newport...). Use the same spelling every time;
+  the area dropdown is built from these values.
 
-## Areas
-- **Boston:** back-bay, beacon-hill, north-end, west-end, downtown, chinatown, south-end, seaport,
-  south-boston, fenway-kenmore, mission-hill, jamaica-plain, roxbury, dorchester, charlestown,
-  east-boston, allston, brighton, roslindale, west-roxbury, hyde-park, mattapan.
-- **Nearby:** cambridge (harvard/central/kendall/inman/porter squares), somerville (davis/union/assembly),
-  brookline, newton, watertown, arlington, medford, quincy, milton, chelsea, revere.
-- **Day trips:** salem, marblehead, rockport, gloucester, concord, lexington, lowell, plymouth, cape-cod,
-  marthas-vineyard, nantucket, providence-ri, newport-ri, portsmouth-nh, berkshires.
-
-## Workflow
-1. **Discover:** run `stats.py` to find the emptiest category × area cells. Search tourism, government
-   and editorial lists (meetboston.com, boston.gov, mass.gov, Boston Globe, Eater Boston, Atlas Obscura,
-   Wikipedia lists). Append the names to `candidates.jsonl` after checking they aren't already in places or rejected.
-2. **Research each candidate:**
-   ```
-   find the official site → if no proof it exists or is open: add to rejected.jsonl with a reason
-   take address/hours/price from the official source; confirm with ≥1 independent source
-   search "<name> permanently closed"; if sources conflict, lower confidence and add a note
-   write the description and tips in your own words; assign taxonomy fields; validate
-   ```
-3. **Clean up every 25–50 records:** `validate.py` → `dedupe.py` → `geocode.py` → `stats.py`.
-4. **Collections:** pick 15–50 of the best matching records per theme and write an original intro and criteria.
-5. **Freshness:** recheck records where `last_verified` is more than 60 days old, restaurants first.
-- **Parallel subagents:** split work by area. Each subagent only creates its own place files.
-  Only the main agent edits taxonomy, collections, and the queue.
+## Adding Places (the agent's job)
+1. Pick a gap (category × area with few places). Search tourism, city and editorial lists for candidates.
+2. Check that it isn't already in places.json (search by name).
+3. Verify it exists and is open using the official site + 1 independent source. Get the address and coordinates.
+4. Write the description in your own words. Set `verified: true` only if step 3 succeeded.
+5. Add to `data/places.json` (keep it a valid JSON array), then run `python3 validate.py`. It must show 0 problems.
+- Add places in batches of 10–25 and validate after each batch.
+- Subagents: give each one a different area. Have them **return** JSON objects instead of editing
+  places.json, then merge the results yourself (prevents write conflicts).
 
 ## Hard Rules
-1. **Never invent facts.** Every fact must trace back to a URL in `sources`.
-2. **No copied text.** Never paste reviews or editorial paragraphs. Write original descriptions.
-3. Don't bulk-scrape Google Maps, Yelp, or TripAdvisor. Respect robots.txt and rate limits.
-4. Only use images with a clear reuse license (e.g. Wikimedia Commons), with attribution. If unsure, use no image.
-5. `validate.py` must pass before committing. Fix the record, never loosen the schema.
-6. Use absolute dates (YYYY-MM-DD). Don't include personal info about private individuals.
+1. **Never invent facts.** If unsure, leave it null, or don't add the place.
+2. **No copied text.** Never paste reviews or editorial paragraphs.
+4. Always escape user text in the front end (use `esc()` in app.js). Never insert raw strings into innerHTML.
+5. Keep places.json pretty-printed (2-space indent) so git diffs stay readable.
 
 ## Writing Style
-Write like a well-informed local friend: specific and practical. Give the best time to go, what to order,
-and which T stop to use. Avoid "nestled", "hidden oasis", "must-visit", "vibrant", "something for everyone".
+Write like a local friend: specific and practical. Say what to order, when to go, and what's nearby.
+Avoid "nestled", "hidden oasis", "must-visit", "vibrant", "something for everyone".
 
-## Site Pages
-`/` (search, theme cards, stats) · `/explore` (filters for area, category, price, theme, free; list/map toggle) ·
-`/map` · `/place/[id]` (facts, mini-map, sources, nearby places) · `/collections/[id]` · `/areas/[area]` ·
-`/about` (how the AI agent built and verified the guide). Mobile-first, fast, accessible.
+## User Accounts (sign up, log in, profile, saved places)
+Anyone can browse without an account. An account lets a user **save places** and **add new places**.
+Build it with the Python standard library only (`hashlib`, `secrets`, `hmac`, `http.cookies`). No auth libraries.
 
-## Commands (planned)
-```bash
-python scripts/validate.py   # also dedupe.py, geocode.py, stats.py, build_data.py
-cd site && npm run dev       # npm run build → site/dist
+**Data:** `data/users.json`, a JSON array. It is **gitignored** and must never be committed.
+```json
+{
+  "username": "harini",              // 3–20 chars, lowercase letters/numbers/_ only, unique
+  "password_hash": "<hex>",          // hashlib.pbkdf2_hmac("sha256", pw, salt, 200_000)
+  "salt": "<hex>",                   // secrets.token_bytes(16), one per user
+  "created": "2026-10-06",
+  "saved": ["mikes-pastry"]          // place ids
+}
 ```
+Places added by a user get `"added_by": "<username>"` and `"verified": false`.
 
-## Milestones
-1. Scaffold: schema, taxonomy, scripts, 20 hand-checked seed records
-2. 200 records with the pipeline working
-3. Site MVP + preview deploy
-4. Scale to 1,000+ records
-5. Collections + area pages
-6. QA: random-sample accuracy check, performance, accessibility
-7. Launch + report
+**Sessions:** on login, create `secrets.token_urlsafe(32)` and keep it in a `sessions` dict in server.py
+(token → username; it's fine that restarting the server logs everyone out). Send it as a cookie:
+`session=<token>; HttpOnly; SameSite=Lax; Path=/`. Logout deletes the token.
 
-## Current Status
-- 2026-10-06: Plan written. No code or data yet. **Next:** Milestone 1.
+**API (add to server.py):**
+| Method | Path | Login? | Does |
+|---|---|---|---|
+| POST | `/api/signup` | no | `{username, password}` → create user, log them in |
+| POST | `/api/login` | no | `{username, password}` → set the session cookie |
+| POST | `/api/logout` | yes | clear the session |
+| GET | `/api/me` | yes | `{username, created, saved, added}` (401 if logged out) |
+| POST | `/api/me/saved` | yes | `{id}` → save a place |
+| DELETE | `/api/me/saved/<id>` | yes | unsave a place |
+| POST | `/api/places` | **yes** | add a place (now requires login; sets `added_by`) |
+
+**Front end:**
+- Header shows "Log in / Sign up" when logged out, or "@username" (opens the profile) plus "Log out" when logged in.
+- One dialog with Log in / Sign up tabs. Show the server's error messages.
+- A ♥ save button on each card and popup. If logged out, clicking it opens the login dialog.
+- Profile view: username, member since, **Saved places** list, **Places I added** list. Clicking one zooms the map.
+- The "+ Add a place" button opens the login dialog if the user is logged out.
+- On page load, call `/api/me` to find out who's logged in.
+
+**Security rules:**
+1. Never store or log plain-text passwords. Compare hashes with `hmac.compare_digest`.
+2. Password must be at least 8 characters. Use the same error ("Wrong username or password") for an
+   unknown user and a wrong password.
+3. Check the session on the **server** for every protected route. Never trust a username sent by the browser.
+4. Users can only change their own saved list. They can't edit or delete other users' places.
+5. Use made-up test accounts during development (e.g. `testuser` / a generated password). Never use real passwords.
+6. This is a class project, so it runs on localhost over HTTP. Before any public launch, it needs HTTPS and
+   the `Secure` cookie flag.
+
+**Files this adds:** `data/users.json` (gitignored), with auth code in server.py (or a new `auth.py` if
+server.py gets long), plus the dialog and profile markup in index.html and the logic in app.js.
+
+## Current Status (2026-10-29)
+- Boston Last Call: cafe and bakery merged into one type; green grocery-style list (category chips, hero
+  banner, rounded product cards with discount pills) with maroon kept for buttons; logo in the header and
+  the sign-in dialog; role cards with icons on sign-up; header "City guide" link removed (page still works).
+- Optional deal photos (resized in the browser, saved to data/uploads/), emoji tiles or placeholder
+  illustrations when there's no photo, pickup countdowns.
+- Owners get live updates: every 15 s the page checks /api/me; new reservations show a "New" tag in
+  My store and a green alert (a popover, so it shows above the open dialog). Header count updates too.
+- Demo seed: 12 stores, 36 deals, including Farmer Horse Coffee walnut muffins (374 Mass Ave) and
+  Stop & Shop Mission Hill bananas (1620 Tremont St). server.py reads PORT from the environment (default 8000).
+- The city guide (99 places) is at /guide.html (no header link now). Ideas next: favourite stores, pickup reminders, a weekly
+  history for owners, letting the guide's food places invite owners to join.

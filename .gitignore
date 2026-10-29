@@ -4,3 +4,8 @@ __pycache__/
 site/node_modules/
 site/dist/
 site/.astro/
+data/users.json
+data/stores.json
+data/deals.json
+data/orders.json
+data/uploads/

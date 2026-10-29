@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boston Last Call</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="icon" href="logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img src="logo.svg" alt="" class="logo" width="34" height="34">
+      <h1><span>Boston</span> Last Call</h1>
+      <p class="tagline">Good food, last call · Rescue it before closing</p>
+    </div>
+    <nav>
+      <span id="logged-out">
+        <button id="login-btn" class="btn btn-primary">Sign in</button>
+      </span>
+      <span id="logged-in" hidden>
+        <button id="orders-btn" class="btn btn-outline" hidden>My pickups</button>
+        <button id="store-btn" class="btn btn-primary" hidden>My store</button>
+        <span id="who" class="who"></span>
+        <button id="logout-btn" class="btn btn-ghost">Sign out</button>
+      </span>
+    </nav>
+  </header>
+
+  <section class="filters">
+    <input id="search" type="search" placeholder="Search food or stores…" aria-label="Search">
+    <select id="area" aria-label="Area"><option value="">All areas</option></select>
+    <select id="sort" aria-label="Sort">
+      <option value="soon">Pickup soonest</option>
+      <option value="price">Lowest price</option>
+      <option value="off">Biggest discount</option>
+    </select>
+  </section>
+  <div id="chips" class="chips" role="group" aria-label="Store type"></div>
+
+  <main>
+    <div class="list-wrap">
+      <div id="hero" class="hero" hidden>
+        <div>
+          <p class="hero-kicker">Fresh finds · last-call prices</p>
+          <h2 id="hero-title"></h2>
+          <p id="hero-stats" class="hero-stats"></p>
+        </div>
+        <img src="img/produce-box.svg" alt="" width="84" height="84">
+      </div>
+      <p id="count"></p>
+      <ul id="list"></ul>
+    </div>
+    <div id="map"></div>
+  </main>
+
+  <!-- Sign in / Create account -->
+  <dialog id="auth-dialog">
+    <form id="auth-form">
+      <div class="auth-head">
+        <img src="logo.svg" alt="" width="48" height="48">
+        <h2 id="auth-title">Welcome back</h2>
+        <p id="auth-sub" class="hint">Sign in to save tonight's deals.</p>
+      </div>
+      <div class="tabs" role="tablist">
+        <button type="button" role="tab" data-mode="login" class="tab active">Sign in</button>
+        <button type="button" role="tab" data-mode="signup" class="tab">Create account</button>
+      </div>
+      <fieldset id="role-pick" class="role-pick" hidden>
+        <legend>Choose how you'll use Last Call</legend>
+        <label class="role customer">
+          <input type="radio" name="role" value="customer" checked>
+          <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></span>
+          <span class="role-text"><b>I'm picking up</b><small>Reserve leftover food near you and pay at the counter.</small></span>
+          <span class="role-check" aria-hidden="true"></span>
+        </label>
+        <label class="role owner">
+          <input type="radio" name="role" value="owner">
+          <span class="role-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10h16v10H4z"/><path d="M3 10l2-5h14l2 5"/><path d="M10 20v-5h4v5"/></svg></span>
+          <span class="role-text"><b>I run a store</b><small>Post what's left at closing and turn waste into sales.</small></span>
+          <span class="role-check" aria-hidden="true"></span>
+        </label>
+      </fieldset>
+      <label>Username <input name="username" autocomplete="username" required></label>
+      <label>Password <input name="password" type="password" autocomplete="current-password" required></label>
+      <p id="auth-hint" class="hint" hidden>3–20 lowercase letters, numbers or _. Password: 8+ characters.</p>
+      <p id="auth-errors" class="errors"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" id="auth-submit" class="btn btn-primary">Sign in</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Reserve a deal (customer) -->
+  <dialog id="reserve-dialog">
+    <form id="reserve-form">
+      <h2 id="reserve-title"></h2>
+      <p id="reserve-info" class="reserve-info"></p>
+      <label>How many? <select name="qty"></select></label>
+      <p class="hint">You pay at the store when you pick up. Show your pickup code at the counter.</p>
+      <p id="reserve-errors" class="errors"></p>
+      <div class="actions">
+        <button type="button" class="btn btn-outline" data-close>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save it for me</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- My pickups (customer) -->
+  <dialog id="orders-dialog" class="wide">
+    <h2>My pickups</h2>
+    <p id="orders-cheer" class="cheer"></p>
+    <ul id="orders-list" class="order-list"></ul>
+    <div class="actions">
+      <button type="button" class="btn btn-outline" data-close>Close</button>
+    </div>
+  </dialog>
+
+  <!-- My store (owner) -->
+  <dialog id="store-dialog" class="wide">
+    <div id="dash">
+      <div class="dash-head">
+        <div>
+          <h2 id="dash-name"></h2>
+          <p id="dash-meta" class="hint"></p>
+        </div>
+        <button type="button" id="edit-store-btn" class="btn btn-outline">Edit store</button>
+      </div>
+
+      <h3>Reservations today</h3>
+      <ul id="dash-orders" class="order-list"></ul>
+
+      <h3>Today's listings</h3>
+      <ul id="dash-deals" class="order-list"></ul>
+
+      <h3>List an item</h3>
+      <form id="deal-form">
+        <label>Item <input name="name" required maxlength="80" placeholder="e.g. Surprise bag of pastries"></label>
+        <label>Details (optional) <input name="description" maxlength="200" placeholder="What's usually inside, allergens…"></label>
+        <label>Photo (optional) <input name="photo" type="file" accept="image/jpeg,image/png"></label>
+        <div id="photo-preview" class="photo-preview" hidden><img alt="Photo preview"><button type="button" id="photo-clear" class="btn btn-ghost btn-sm">Remove photo</button></div>
+        <div class="row">
+          <label>Quantity <input name="quantity" type="number" min="1" max="99" value="5" required></label>
+          <label>Regular price ($) <input name="original_price" type="number" min="0.01" step="0.01" required></label>
+          <label>Deal price ($) <input name="price" type="number" min="0.01" step="0.01" required></label>
+        </div>
+        <div class="row">
+          <label>Pickup from <input name="pickup_start" type="time" required></label>
+          <label>Pickup until <input name="pickup_end" type="time" required></label>
+        </div>
+        <p id="deal-errors" class="errors"></p>
+        <div class="actions">
+          <button type="button" class="btn btn-outline" data-close>Close</button>
+          <button type="submit" class="btn btn-primary">Post it before it's toast</button>
+        </div>
+      </form>
+    </div>
+
+    <form id="store-form" hidden>
+      <h2 id="store-form-title">Set up your store</h2>
+      <label>Store name <input name="name" required maxlength="80"></label>
+      <div class="row">
+        <label>Type <select name="type" required></select></label>
+        <label>Neighborhood / town <input name="area" required maxlength="40" placeholder="e.g. North End"></label>
+      </div>
+      <label>Address <input name="address" maxlength="120"></label>
+      <label>About (optional) <textarea name="description" rows="2" maxlength="300"></textarea></label>
+      <div class="row">
+        <label>Usual pickup from <input name="pickup_start" type="time" value="19:00" required></label>
+        <label>Usual pickup until <input name="pickup_end" type="time" value="21:00" required></label>
+      </div>
+      <input type="hidden" name="lat"><input type="hidden" name="lng">
+      <p class="pick-row"><button type="button" id="pick-btn" class="btn btn-outline">Pick location on map</button>
+        <span id="pick-status" class="hint"></span></p>
+      <p id="store-errors" class="errors"></p>
+      <div class="actions">
+        <button type="button" id="store-cancel" class="btn btn-outline">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save store</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
+  <div id="pick-banner" class="pick-banner" hidden>Click the map where your store is. <button type="button" id="pick-cancel" class="btn btn-ghost">Cancel</button></div>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
