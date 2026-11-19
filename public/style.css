@@ -194,7 +194,13 @@ main { flex: 1; display: flex; min-height: 0; }
 .leaflet-tile-pane { filter: saturate(0.5) contrast(0.95) brightness(1.03); }
 .leaflet-container { font-family: var(--sans); }
 .leaflet-popup-content-wrapper { border-radius: var(--radius); box-shadow: var(--shadow); }
-.leaflet-popup-content { margin: 12px 14px; font-size: 0.85rem; line-height: 1.45; color: var(--ink-2); }
+.leaflet-popup-content { margin: 20px 22px 16px; font-size: 0.85rem; line-height: 1.45; color: var(--ink-2); }
+.leaflet-popup-content strong:first-child { padding-right: 28px; } /* keep the store name clear of the × */
+.leaflet-container a.leaflet-popup-close-button {
+  top: 10px; right: 10px; width: 28px; height: 28px; border-radius: 50%;
+  font: 400 20px/28px var(--sans); color: var(--muted);
+}
+.leaflet-container a.leaflet-popup-close-button:hover { background: var(--hover); color: var(--ink); }
 .leaflet-popup-content strong { display: block; font-family: var(--serif); color: var(--ink); font-size: 1rem; margin-bottom: 2px; }
 .leaflet-popup-content a { color: var(--sage); font-weight: 500; }
 .popup-save { margin-top: 10px; height: 30px; font-size: 0.8rem; }
@@ -313,6 +319,17 @@ dialog .role-pick label {
   position: relative; margin: 0; padding: 10px 12px; cursor: pointer;
   border: 1px solid var(--border-strong); border-radius: var(--radius);
 }
+
+/* Round × in the top-right corner of the reserve dialog, over the picture */
+.dialog-x {
+  position: absolute; top: 12px; right: 12px; z-index: 2;
+  width: 34px; height: 34px; border-radius: 50%; border: none; cursor: pointer;
+  display: grid; place-items: center; padding: 0 0 2px;
+  font: 400 1.5rem/1 var(--sans); color: var(--ink);
+  background: rgba(255, 255, 255, 0.92); box-shadow: 0 1px 4px rgba(31, 27, 24, 0.25);
+}
+.dialog-x:hover { background: #fff; color: var(--brick); }
+.dialog-x:focus-visible { outline: 2px solid var(--sage); outline-offset: 2px; }
 
 /* Picture across the top of the reserve dialog */
 .reserve-photo { margin: -28px -28px 20px; }

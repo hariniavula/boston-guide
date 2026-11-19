@@ -38,11 +38,11 @@ STORES = [
     ]),
     ("Vester", "cafe-bakery", "Cambridge", "73 Ames St, Cambridge, MA 02142",
      42.3636, -71.0886, "16:30", "18:00", [  # closes 6 PM weekdays (spinach.guide)
-        ("Apple cider donuts (2)", "Cake donuts rolled in cinnamon sugar. Made this morning.", 4, 7.00, 3.00,
+        ("Apple cider donuts, pack of 2", "Cake donuts rolled in cinnamon sugar. Made this morning.", 4, 7.00, 3.00,
          "img/apple-cider-donuts.webp"),
         ("Smoked salmon croissant", "Buttery croissant with smoked salmon and cream cheese.", 3, 14.00, 6.00,
          "img/smoked-salmon-croissant.jpg"),
-        ("Blueberry muffins (2)", "Crumb-topped, studded with blueberries.", 5, 9.00, 4.00,
+        ("Blueberry muffins, pack of 2", "Crumb-topped, studded with blueberries.", 5, 9.00, 4.00,
          "img/blueberry-muffins.jpg"),
     ]),
     ("Crispy Dough Pizzeria", "restaurant", "Mission Hill", "1514 Tremont St, Boston, MA 02120",
@@ -72,15 +72,15 @@ STORES = [
     ]),
     ("Bova's Bakery", "cafe-bakery", "North End", "134 Salem St, Boston, MA 02113",
      42.3652, -71.0556, "21:00", "23:30", [  # open 24 hours
-        ("Cannoli (3)", "Ricotta filling with chocolate chips.", 5, 12.00, 5.00, None),
-        ("Lobster tails (2)", "Flaky shells with cream filling.", 3, 10.00, 4.50, None),
-        ("Arancini (2)", "Fried rice balls with meat sauce and cheese.", 4, 9.00, 4.00, None),
+        ("Cannoli, pack of 3", "Ricotta filling with chocolate chips.", 5, 12.00, 5.00, None),
+        ("Lobster tails, pack of 2", "Flaky shells with cream filling.", 3, 10.00, 4.50, None),
+        ("Arancini, pack of 2", "Fried rice balls with meat sauce and cheese.", 4, 9.00, 4.00, None),
     ]),
     ("Flour Bakery + Cafe", "cafe-bakery", "Seaport", "12 Farnsworth St, Boston, MA 02210",
      42.3514, -71.0488, "18:00", "19:00", [  # closes 7–8 PM weekdays (sources differ)
         ("Sticky bun", "Flour's famous pecan sticky bun.", 4, 5.50, 2.50, None),
         ("Banana bread slice", "Thick slice, moist and not too sweet.", 5, 4.50, 2.00, None),
-        ("Chocolate chip cookies (2)", "Big and chewy.", 6, 6.00, 2.50, None),
+        ("Chocolate chip cookies, pack of 2", "Big and chewy.", 6, 6.00, 2.50, None),
     ]),
     ("H Mart Cambridge", "grocery", "Cambridge", "581 Massachusetts Ave, Cambridge, MA 02139",
      42.3652, -71.1024, "19:30", "21:00", [  # 9 AM–9 PM
@@ -115,13 +115,13 @@ STORES = [
     ]),
     ("Dumpling Cafe", "restaurant", "Chinatown", "695 Washington St, Boston, MA 02111",
      42.3512, -71.0631, "22:30", "23:59", [  # open late, until about 2 AM (sources differ)
-        ("Soup dumplings (8)", "Taiwanese-style pork soup dumplings. Steam to reheat.", 5, 10.00, 4.50, None),
-        ("Pan-fried pork buns (4)", "Crispy bottoms, juicy filling.", 4, 9.00, 4.00, None),
+        ("Soup dumplings, pack of 8", "Taiwanese-style pork soup dumplings. Steam to reheat.", 5, 10.00, 4.50, None),
+        ("Pan-fried pork buns, pack of 4", "Crispy bottoms, juicy filling.", 4, 9.00, 4.00, None),
     ]),
     ("Santarpio's Pizza", "restaurant", "East Boston", "111 Chelsea St, Boston, MA 02128",
      42.3727, -71.0353, "20:30", "22:00", [  # 11:30 AM–10 PM daily, cash only
         ("Cheese pizza, small", "Thin crust, the East Boston classic.", 3, 14.00, 6.00, None),
-        ("Lamb skewers (2)", "Charcoal-grilled, with bread and hot peppers.", 4, 12.00, 5.50, None),
+        ("Lamb skewers, pack of 2", "Charcoal-grilled, with bread and hot peppers.", 4, 12.00, 5.50, None),
     ]),
 ]
 

@@ -208,7 +208,9 @@ function focusStore(id) {
   const marker = markers[id];
   if (!marker) return;
   if (!map.hasLayer(marker)) marker.addTo(map);
-  map.setView(marker.getLatLng(), 16);
+  // Jump (no slide) so the map is already in place when the popup opens; Leaflet then
+  // pans just enough to fit the whole popup. Opening it mid-slide left the top cut off.
+  map.setView(marker.getLatLng(), 16, { animate: false });
   marker.openPopup();
 }
 
@@ -217,7 +219,7 @@ async function loadMarket() {
   stores = data.stores;
   deals = data.deals;
   for (const s of stores) {
-    if (!markers[s.id]) markers[s.id] = L.circleMarker([s.lat, s.lng]).bindPopup("");
+    if (!markers[s.id]) markers[s.id] = L.circleMarker([s.lat, s.lng]).bindPopup("", { maxHeight: 340, autoPanPadding: [24, 24] });
     markers[s.id].setLatLng([s.lat, s.lng]);
   }
   const areaSelect = $("area"), currentArea = areaSelect.value;
@@ -362,7 +364,9 @@ function openReserve(dealId) {
     <dl class="reserve-rows">
       <dt>Store</dt><dd><b>${esc(s.name)}</b><span>${esc(s.address || s.area)}</span></dd>
       <dt>Pickup</dt><dd><b>${esc(dayLabel(reserving.pickup_date))}</b><span>${esc(window_(reserving))}</span></dd>
-      <dt>Price</dt><dd><b>${money(reserving.price)} each</b><span><s>${money(reserving.original_price)}</s> · ${percentOff(reserving)}% off</span></dd>
+      <dt>Price</dt><dd><b>${money(reserving.price)} ${/\bpack of\b/i.test(reserving.name) ? "per pack" : "each"}</b><span><s>${money(reserving.original_price)}</s> · ${percentOff(reserving)}% off</span></dd>
+      <dt>Left</dt><dd><b>${reserving.quantity} in stock</b><span>${reserving.quantity > MAX_PER_ORDER
+        ? `You can save up to ${MAX_PER_ORDER} per order` : reserving.quantity === 1 ? "Last one!" : "First come, first served"}</span></dd>
     </dl>`;
   const most = Math.min(reserving.quantity, MAX_PER_ORDER);
   reserveForm.qty.innerHTML = Array.from({ length: most }, (_, i) => `<option>${i + 1}</option>`).join("");

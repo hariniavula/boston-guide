@@ -96,10 +96,11 @@
   <!-- Reserve a deal (customer) -->
   <dialog id="reserve-dialog">
     <form id="reserve-form">
+      <button type="button" class="dialog-x" data-close aria-label="Close">×</button>
       <div id="reserve-photo" class="reserve-photo"></div>
       <h2 id="reserve-title"></h2>
       <div id="reserve-info" class="reserve-info"></div>
-      <label>How many? <select name="qty"></select></label>
+      <label>How many? <select name="qty" autofocus></select></label>
       <p class="hint">You pay at the store when you pick up. Show your pickup code at the counter.</p>
       <p id="reserve-errors" class="errors"></p>
       <div class="actions">
