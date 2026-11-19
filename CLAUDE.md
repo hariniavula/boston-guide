@@ -161,11 +161,13 @@ server.py gets long), plus the dialog and profile markup in index.html and the l
   the sign-in dialog; role cards with icons on sign-up; header "City guide" link removed (page still works).
 - Optional deal photos (resized in the browser, saved to data/uploads/), emoji tiles or placeholder
   illustrations when there's no photo, pickup countdowns.
+- My store is a full-page dashboard now (not a popup): it hides the filters, list and map while open; "← Back to
+  deals" or the My store button closes it. Stat cards, reservations + listings on the left, "List an item" form on the right.
 - Owners get live updates: every 15 s the page checks /api/me; new reservations show a "New" tag in
-  My store and a green alert (a popover, so it shows above the open dialog). Header count updates too.
+  My store and a green alert (a popover). Header count updates too.
 - Demo seed: 16 real stores, 39 deals (fictional stores removed 2026-10-29). Only 4 stores have photos so
   far; the user is finding photos for the rest. Deals can be listed for today or up to 6 days ahead;
-  the seed lists a store's deals for tomorrow once its pickup window has passed today.
+  the seed lists every demo deal for today; a store whose window has passed gets a 90-min window from the next half hour (tomorrow only after 22:30).
   The user may send more stores to add. server.py reads PORT from the environment (default 8000).
 - The city guide (99 places) is at /guide.html (no header link now). Ideas next: favourite stores, pickup reminders, a weekly
   history for owners, letting the guide's food places invite owners to join.

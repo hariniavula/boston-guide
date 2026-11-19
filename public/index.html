@@ -119,70 +119,82 @@
     </div>
   </dialog>
 
-  <!-- My store (owner) -->
-  <dialog id="store-dialog" class="wide">
-    <div id="dash">
-      <div class="dash-head">
-        <div>
-          <h2 id="dash-name"></h2>
-          <p id="dash-meta" class="hint"></p>
+  <!-- My store (owner): a full-page dashboard that replaces the deals list while open -->
+  <section id="store-page" class="store-page" hidden>
+    <div class="store-inner">
+      <div id="dash">
+        <div class="dash-head">
+          <div>
+            <button type="button" id="store-back" class="back-link">← Back to deals</button>
+            <h2 id="dash-name"></h2>
+            <p id="dash-meta" class="hint"></p>
+          </div>
+          <button type="button" id="edit-store-btn" class="btn btn-outline">Edit store</button>
         </div>
-        <button type="button" id="edit-store-btn" class="btn btn-outline">Edit store</button>
+
+        <div id="dash-stats" class="dash-stats"></div>
+
+        <div class="dash-grid">
+          <div class="dash-col">
+            <section class="panel">
+              <h3>Upcoming reservations</h3>
+              <ul id="dash-orders" class="order-list"></ul>
+            </section>
+            <section class="panel">
+              <h3>Your listings</h3>
+              <ul id="dash-deals" class="order-list"></ul>
+            </section>
+          </div>
+          <section class="panel dash-form">
+            <h3>List an item</h3>
+            <form id="deal-form">
+              <label>Item <input name="name" required maxlength="80" placeholder="e.g. Surprise bag of pastries"></label>
+              <label>Details (optional) <input name="description" maxlength="200" placeholder="What's usually inside, allergens…"></label>
+              <label>Photo (optional) <input name="photo" type="file" accept="image/jpeg,image/png"></label>
+              <div id="photo-preview" class="photo-preview" hidden><img alt="Photo preview"><button type="button" id="photo-clear" class="btn btn-ghost btn-sm">Remove photo</button></div>
+              <div class="row">
+                <label>Quantity <input name="quantity" type="number" min="1" max="99" value="5" required></label>
+                <label>Regular price ($) <input name="original_price" type="number" min="0.01" step="0.01" required></label>
+                <label>Deal price ($) <input name="price" type="number" min="0.01" step="0.01" required></label>
+              </div>
+              <div class="row">
+                <label>Pickup day <select name="pickup_date" required></select></label>
+                <label>Pickup from <input name="pickup_start" type="time" required></label>
+                <label>Pickup until <input name="pickup_end" type="time" required></label>
+              </div>
+              <p id="deal-errors" class="errors"></p>
+              <div class="actions">
+                <button type="submit" class="btn btn-primary">Post it before it's toast</button>
+              </div>
+            </form>
+          </section>
+        </div>
       </div>
 
-      <h3>Upcoming reservations</h3>
-      <ul id="dash-orders" class="order-list"></ul>
-
-      <h3>Your listings</h3>
-      <ul id="dash-deals" class="order-list"></ul>
-
-      <h3>List an item</h3>
-      <form id="deal-form">
-        <label>Item <input name="name" required maxlength="80" placeholder="e.g. Surprise bag of pastries"></label>
-        <label>Details (optional) <input name="description" maxlength="200" placeholder="What's usually inside, allergens…"></label>
-        <label>Photo (optional) <input name="photo" type="file" accept="image/jpeg,image/png"></label>
-        <div id="photo-preview" class="photo-preview" hidden><img alt="Photo preview"><button type="button" id="photo-clear" class="btn btn-ghost btn-sm">Remove photo</button></div>
+      <form id="store-form" class="panel store-form" hidden>
+        <h2 id="store-form-title">Set up your store</h2>
+        <label>Store name <input name="name" required maxlength="80"></label>
         <div class="row">
-          <label>Quantity <input name="quantity" type="number" min="1" max="99" value="5" required></label>
-          <label>Regular price ($) <input name="original_price" type="number" min="0.01" step="0.01" required></label>
-          <label>Deal price ($) <input name="price" type="number" min="0.01" step="0.01" required></label>
+          <label>Type <select name="type" required></select></label>
+          <label>Neighborhood / town <input name="area" required maxlength="40" placeholder="e.g. North End"></label>
         </div>
+        <label>Address <input name="address" maxlength="120"></label>
+        <label>About (optional) <textarea name="description" rows="2" maxlength="300"></textarea></label>
         <div class="row">
-          <label>Pickup day <select name="pickup_date" required></select></label>
-          <label>Pickup from <input name="pickup_start" type="time" required></label>
-          <label>Pickup until <input name="pickup_end" type="time" required></label>
+          <label>Usual pickup from <input name="pickup_start" type="time" value="19:00" required></label>
+          <label>Usual pickup until <input name="pickup_end" type="time" value="21:00" required></label>
         </div>
-        <p id="deal-errors" class="errors"></p>
+        <input type="hidden" name="lat"><input type="hidden" name="lng">
+        <p class="pick-row"><button type="button" id="pick-btn" class="btn btn-outline">Pick location on map</button>
+          <span id="pick-status" class="hint"></span></p>
+        <p id="store-errors" class="errors"></p>
         <div class="actions">
-          <button type="button" class="btn btn-outline" data-close>Close</button>
-          <button type="submit" class="btn btn-primary">Post it before it's toast</button>
+          <button type="button" id="store-cancel" class="btn btn-outline">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save store</button>
         </div>
       </form>
     </div>
-
-    <form id="store-form" hidden>
-      <h2 id="store-form-title">Set up your store</h2>
-      <label>Store name <input name="name" required maxlength="80"></label>
-      <div class="row">
-        <label>Type <select name="type" required></select></label>
-        <label>Neighborhood / town <input name="area" required maxlength="40" placeholder="e.g. North End"></label>
-      </div>
-      <label>Address <input name="address" maxlength="120"></label>
-      <label>About (optional) <textarea name="description" rows="2" maxlength="300"></textarea></label>
-      <div class="row">
-        <label>Usual pickup from <input name="pickup_start" type="time" value="19:00" required></label>
-        <label>Usual pickup until <input name="pickup_end" type="time" value="21:00" required></label>
-      </div>
-      <input type="hidden" name="lat"><input type="hidden" name="lng">
-      <p class="pick-row"><button type="button" id="pick-btn" class="btn btn-outline">Pick location on map</button>
-        <span id="pick-status" class="hint"></span></p>
-      <p id="store-errors" class="errors"></p>
-      <div class="actions">
-        <button type="button" id="store-cancel" class="btn btn-outline">Cancel</button>
-        <button type="submit" class="btn btn-primary">Save store</button>
-      </div>
-    </form>
-  </dialog>
+  </section>
 
   <div id="toast" class="toast" role="status" aria-live="polite" popover="manual"></div>
   <div id="pick-banner" class="pick-banner" hidden>Click the map where your store is. <button type="button" id="pick-cancel" class="btn btn-ghost">Cancel</button></div>

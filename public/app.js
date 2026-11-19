@@ -326,6 +326,7 @@ $("login-btn").addEventListener("click", () => openLogin());
 $("logout-btn").addEventListener("click", async () => {
   await api("POST", "/api/logout");
   me = null;
+  closeStore();
   renderHeader();
   render();
 });
@@ -336,6 +337,7 @@ function handleAuthError(status, retry) {
   me = null;
   renderHeader();
   for (const d of document.querySelectorAll("dialog[open]")) d.close();
+  closeStore();
   openLogin(retry);
   return true;
 }
@@ -442,7 +444,7 @@ for (const id of ["orders-list", "dash-orders"]) {
 
 // ---------- store dashboard (owners) ----------
 
-const storeDialog = $("store-dialog"), storeForm = $("store-form"), dealForm = $("deal-form");
+const storePage = $("store-page"), storeForm = $("store-form"), dealForm = $("deal-form");
 setOptions(storeForm.type, STORE_TYPES);
 
 function showStoreForm(show) {
@@ -468,6 +470,21 @@ function updatePickStatus() {
 
 let newOrderIds = new Set(); // reservations that arrived while the dashboard was open
 
+// The dashboard takes over the page (filters, list and map are hidden while it's open)
+const storeOpen = () => !storePage.hidden;
+const dashShowing = () => storeOpen() && !$("dash").hidden;
+function showStorePage(show) {
+  storePage.hidden = !show;
+  document.body.classList.toggle("store-mode", show);
+  $("store-btn").classList.toggle("active", show);
+  if (show) storePage.scrollTop = 0;
+  else map.invalidateSize(); // the map was hidden, so Leaflet needs to re-measure it
+}
+function closeStore() {
+  showStorePage(false);
+  if (!picking) newOrderIds.clear();
+}
+
 function renderDash(keepErrors = false) {
   const s = me.store;
   $("dash-name").textContent = s.name;
@@ -478,7 +495,7 @@ function renderDash(keepErrors = false) {
   for (const id of newOrderIds) $("dash-orders").querySelector(`[data-id="${CSS.escape(id)}"]`)?.classList.add("new", "live");
   $("dash-deals").innerHTML = me.deals.length ? me.deals.map((d) => {
     const sold = me.orders.filter((o) => o.deal_id === d.id && o.status !== "cancelled").reduce((n, o) => n + o.qty, 0);
-    return `<li class="order">
+    return `<li class="order${d.quantity > 0 ? "" : " ended"}">
       ${d.image ? `<img class="order-thumb" src="${esc(d.image)}" alt="">` : ""}
       <div class="order-main"><b>${esc(d.name)}</b> · ${money(d.price)} <s>${money(d.original_price)}</s><br>
         <span>${esc(whenShort(d))} · ${sold} reserved · ${d.quantity} left</span></div>
@@ -487,6 +504,15 @@ function renderDash(keepErrors = false) {
         : `<span class="badge">Closed</span>`}</div>
     </li>`;
   }).join("") : `<li class="empty">Nothing listed yet. What's left on the shelf? Post it below. 📦</li>`;
+  const waiting = me.orders.filter((o) => o.status === "reserved");
+  const live = me.deals.filter((d) => d.quantity > 0);
+  const stats = [
+    ["Waiting for pickup", waiting.reduce((n, o) => n + o.qty, 0), `${waiting.length} reservation${waiting.length === 1 ? "" : "s"}`],
+    ["Items on sale", live.length, `${live.reduce((n, d) => n + d.quantity, 0)} left in stock`],
+    ["Picked up", me.orders.filter((o) => o.status === "picked_up").reduce((n, o) => n + o.qty, 0), "items rescued"],
+  ];
+  $("dash-stats").innerHTML = stats.map(([name, value, sub]) =>
+    `<div class="stat"><span>${esc(name)}</span><b>${esc(value)}</b><small>${esc(sub)}</small></div>`).join("");
   if (!keepErrors) $("deal-errors").textContent = "";
 }
 
@@ -511,18 +537,17 @@ async function refreshOwner() {
   me = data;
   renderHeader();
   if (!fresh.length) {
-    if (storeDialog.open && !$("dash").hidden) renderDash(true); // cancellations, counts
+    if (dashShowing()) renderDash(true); // cancellations, counts
     return;
   }
   for (const o of fresh) newOrderIds.add(o.id);
-  if (storeDialog.open && !$("dash").hidden) renderDash(true);
+  if (dashShowing()) renderDash(true);
   const first = fresh[0];
   toast(fresh.length === 1
     ? `🔔 New pickup: ${first.qty} × ${first.item} (code ${first.code})`
     : `🔔 ${fresh.length} new pickups just came in`);
 }
 setInterval(refreshOwner, 15_000);
-storeDialog.addEventListener("close", () => { if (!picking) newOrderIds.clear(); });
 
 function openStore() {
   if (!me?.store) { storeForm.reset(); storeForm.lat.value = storeForm.lng.value = ""; }
@@ -538,23 +563,24 @@ function openStore() {
     dealForm.pickup_start.value ||= me.store.pickup_start;
     dealForm.pickup_end.value ||= me.store.pickup_end;
   }
-  if (!storeDialog.open) storeDialog.showModal();
+  showStorePage(true);
 }
-$("store-btn").addEventListener("click", openStore);
+$("store-btn").addEventListener("click", () => { if (storeOpen()) closeStore(); else openStore(); });
+$("store-back").addEventListener("click", closeStore);
 $("edit-store-btn").addEventListener("click", () => { fillStoreForm(); showStoreForm(true); });
-$("store-cancel").addEventListener("click", () => { if (me.store) showStoreForm(false); else storeDialog.close(); });
+$("store-cancel").addEventListener("click", () => { if (me.store) showStoreForm(false); else closeStore(); });
 
-// Picking the store location: hide the dialog, wait for one map click, then bring it back
+// Picking the store location: hide the dashboard, wait for one map click, then bring it back
 let picking = false;
 function stopPicking() {
   picking = false;
   $("pick-banner").hidden = true;
   document.body.classList.remove("picking");
-  storeDialog.showModal();
+  showStorePage(true);
 }
 $("pick-btn").addEventListener("click", () => {
   picking = true;
-  storeDialog.close();
+  showStorePage(false);
   $("pick-banner").hidden = false;
   document.body.classList.add("picking");
 });
@@ -648,6 +674,6 @@ $("dash-deals").addEventListener("click", async (e) => {
 });
 
 // Keep the deals fresh: quantities change as other people reserve
-setInterval(() => { if (!document.hidden && !document.querySelector("dialog[open]")) loadMarket(); }, 60_000);
+setInterval(() => { if (!document.hidden && !document.querySelector("dialog[open]") && !storeOpen()) loadMarket(); }, 60_000);
 
 loadMarket().then(loadMe);

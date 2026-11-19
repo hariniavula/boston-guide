@@ -108,7 +108,7 @@ nav span[hidden] { display: none; }
   color: var(--ink);
 }
 /* Custom arrow so it sits well inside the box instead of hugging the edge */
-.filters select, dialog select:not([multiple]) {  /* :not() makes it outrank the later dialog field rules */
+.filters select, dialog select:not([multiple]), .store-page select:not([multiple]) {  /* :not() makes it outrank the later dialog field rules */
   appearance: none;
   -webkit-appearance: none;
   padding-right: 40px;
@@ -210,8 +210,8 @@ dialog {
   box-shadow: var(--shadow);
 }
 dialog::backdrop { background: rgba(31, 27, 24, 0.35); backdrop-filter: blur(2px); }
-dialog h2 { margin: 0 0 20px; font-size: 1.4rem; color: var(--ink); }
-dialog h3 {
+dialog h2, .store-page h2 { margin: 0 0 20px; font-size: 1.4rem; color: var(--ink); }
+dialog h3, .store-page h3 {
   font-family: var(--sans);
   font-size: 0.72rem;
   font-weight: 600;
@@ -220,13 +220,13 @@ dialog h3 {
   color: var(--muted);
   margin: 22px 0 6px;
 }
-dialog label { display: block; margin-bottom: 14px; font-size: 0.8rem; font-weight: 500; color: var(--ink-2); }
-dialog input, dialog select, dialog textarea {
+dialog label, .store-page label { display: block; margin-bottom: 14px; font-size: 0.8rem; font-weight: 500; color: var(--ink-2); }
+dialog input, .store-page input, dialog select, .store-page select, dialog textarea, .store-page textarea {
   display: block; width: 100%; margin-top: 6px; font: inherit; font-size: 0.9rem; color: var(--ink);
   padding: 8px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius); background: var(--surface);
 }
-dialog input, dialog select { height: 38px; }
-dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-tint); }
+dialog input, .store-page input, dialog select, .store-page select { height: 38px; }
+dialog input:focus, .store-page input:focus, dialog select:focus, .store-page select:focus, dialog textarea:focus, .store-page textarea:focus { outline: none; border-color: var(--sage); box-shadow: 0 0 0 3px var(--sage-tint); }
 .row { display: flex; gap: 12px; }
 .row label { flex: 1; }
 .hint { font-size: 0.8rem; color: var(--muted); margin: -6px 0 14px; }
@@ -296,7 +296,7 @@ dialog input:focus, dialog select:focus, dialog textarea:focus { outline: none; 
 .photo-preview { display: flex; align-items: center; gap: 12px; margin: -4px 0 14px; }
 .photo-preview[hidden] { display: none; }
 .photo-preview img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
-dialog input[type="file"] { height: auto; padding: 7px 10px; }
+dialog input[type="file"], .store-page input[type="file"] { height: auto; padding: 7px 10px; }
 .order-thumb { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; }
 .empty-list { padding: 24px; color: var(--muted); font-size: 0.9rem; }
 
@@ -331,9 +331,54 @@ dialog .role-pick label {
 .reserve-rows dd span { display: block; color: var(--muted); font-size: 0.82rem; }
 
 dialog.wide { width: min(640px, 94vw); }
+
+/* ---------- My store: full-page dashboard ---------- */
+.store-mode .filters, .store-mode #chips, .store-mode main { display: none; }
+.store-page { flex: 1; min-height: 0; overflow-y: auto; background: var(--bg); }
+.store-page[hidden] { display: none; }
+.store-inner { max-width: 1180px; margin: 0 auto; padding: 28px 24px 48px; }
+.back-link {
+  font: inherit; font-size: 0.82rem; font-weight: 500; color: var(--sage);
+  background: none; border: none; padding: 0; margin-bottom: 10px; cursor: pointer;
+}
+.back-link:hover { color: var(--green-dark); text-decoration: underline; }
+#store-btn.active { background: var(--brick-hover); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); }
 .dash-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 .dash-head h2 { margin: 0 0 8px; }
+.store-page .dash-head h2 { font-size: 1.9rem; margin: 0 0 4px; }
 .dash-head .hint { margin: 0; }
+.dash-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 24px 0; }
+.stat {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px;
+  display: flex; flex-direction: column; gap: 2px;
+}
+.stat span { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stat b { font-family: var(--serif); font-size: 2rem; line-height: 1.15; color: var(--green-dark); }
+.stat small { font-size: 0.8rem; color: var(--muted); }
+.dash-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(320px, 1fr); gap: 20px; align-items: start; }
+.dash-col { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; }
+.store-page .panel h3 { margin-top: 0; margin-bottom: 10px; }
+.store-page .order-list { border-top: none; }
+.store-page .order:last-child { border-bottom: none; }
+.order.ended { opacity: 0.6; }
+.dash-form { position: sticky; top: 0; }
+.dash-form .actions { margin-top: 8px; }
+.store-form { max-width: 640px; margin: 0 auto; }
+@media (max-width: 860px) {
+  .dash-grid { grid-template-columns: 1fr; }
+  .dash-form { position: static; }
+}
+@media (max-width: 560px) {
+  .store-inner { padding: 18px 16px 40px; }
+  .dash-stats { gap: 8px; margin: 18px 0; }
+  .stat { padding: 10px 12px; }
+  .stat span { font-size: 0.62rem; letter-spacing: 0.04em; }
+  .stat b { font-size: 1.5rem; }
+  .stat small { display: none; }
+  .store-page .dash-head h2 { font-size: 1.5rem; }
+  .store-page .row { flex-direction: column; gap: 0; }
+}
 .pick-row { display: flex; align-items: center; gap: 12px; }
 .pick-row .hint { margin: 0; }
 
