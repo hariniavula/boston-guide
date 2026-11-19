@@ -95,9 +95,10 @@ STORES = [
     ]),
     ("Trader Joe's Back Bay", "grocery", "Back Bay", "500 Boylston St, Boston, MA 02116",
      42.3504, -71.0740, "19:30", "21:00", [  # 9 AM–9 PM (Boston.com, 2024)
-        ("Salad kit", "Best-by tomorrow.", 6, 4.49, 1.75, None),
-        ("Flower bouquet", "A day or two from peak. Still pretty.", 4, 6.99, 3.00, None),
-        ("Baguette", "Today's bake.", 5, 2.99, 1.25, None),
+        ("Avocado ranch salad kit", "Best-by tomorrow.", 6, 4.49, 1.75, "img/tj-avocado-ranch-salad.jpg"),
+        ("Flower bouquet", "A day or two from peak. Still pretty.", 4, 6.99, 3.00, "img/tj-flowers.webp"),
+        ("Gluten-free baguette", "Last day on the shelf. Great toasted.", 4, 4.99, 2.00, "img/tj-gf-baguette.webp"),
+        ("Greek nonfat yogurt (plain)", "5.3 oz cups, close to date.", 8, 1.29, 0.50, "img/tj-greek-yogurt.jpg"),
     ]),
     ("Love Art Sushi", "restaurant", "Seaport", "53 Northern Ave, Boston, MA 02210",
      42.3498, -71.0414, "20:30", "22:00", [  # hours est.
@@ -107,9 +108,10 @@ STORES = [
     ]),
     ("Gene's Chinese Flatbread Cafe", "restaurant", "Chinatown", "86 Bedford St, Boston, MA 02111",
      42.3534, -71.0596, "17:00", "18:30", [  # closes 6:30 PM, cash only (Time Out)
-        ("Xi'an-style flatbread sandwich", "Rou jia mo: chopped meat in a griddled flatbread.", 5, 7.00, 3.00, None),
+        ("Lamb flatbread sandwich", "Chopped lamb and onions in a griddled flatbread.", 5, 7.00, 3.00,
+         "img/genes-lamb-flatbread.webp"),
         ("Hand-pulled noodles, to go", "Wide hand-pulled noodles. Reheat in a pan with a splash of water.",
-         4, 11.00, 5.00, None),
+         4, 11.00, 5.00, "img/genes-hand-pulled-noodles.webp"),
     ]),
     ("Dumpling Cafe", "restaurant", "Chinatown", "695 Washington St, Boston, MA 02111",
      42.3512, -71.0631, "22:30", "23:59", [  # open late, until about 2 AM (sources differ)
@@ -145,13 +147,24 @@ def main() -> None:
         })
         if errors:
             raise SystemExit(f"{name}: {errors}")
-        # Stores whose pickup window already ended today list their deals for tomorrow instead
-        day = today if now < end else tomorrow
+        # Every demo deal is listed for today. If a store's usual window has already ended,
+        # today's deals get a 90-minute window starting at the next half hour (demo only;
+        # the store's usual window stays as it is). Only after 22:30 do they move to tomorrow.
+        day, d_start, d_end = today, start, end
+        if now >= end:
+            t = datetime.now()
+            mins = t.hour * 60 + t.minute
+            begin = (mins // 30 + 1) * 30
+            if begin + 60 <= 24 * 60 - 1:
+                finish = min(begin + 90, 24 * 60 - 1)
+                d_start, d_end = f"{begin // 60:02d}:{begin % 60:02d}", f"{finish // 60:02d}:{finish % 60:02d}"
+            else:
+                day = tomorrow
         for item, details, qty, regular, price, image in items:
             deals.append({
                 "id": secrets.token_hex(5), "store_id": store["id"], "name": item, "description": details or "",
                 "quantity": qty, "original_price": regular, "price": price, "pickup_date": day,
-                "pickup_start": start, "pickup_end": end, "image": image,
+                "pickup_start": d_start, "pickup_end": d_end, "image": image,
                 "created": datetime.now().isoformat(timespec="seconds"),
             })
     # Drop owner accounts left over from older, longer demo lists
@@ -160,7 +173,7 @@ def main() -> None:
     auth.save_users(users)
     market.save_stores(stores)
     market.save_deals(deals)
-    print(f"{len(STORES)} demo stores, {sum(len(s[-1]) for s in STORES)} deals (today, or tomorrow once a store's window has passed). "
+    print(f"{len(STORES)} demo stores, {sum(len(s[-1]) for s in STORES)} deals, all for today. "
           f"Owner logins: demo_1 … demo_{len(STORES)} (password in seed_demo.py)")
 
 
