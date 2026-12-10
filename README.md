@@ -21,4 +21,4 @@ Open http://localhost:8000. To add demo stores and deals, run `python3 seed_demo
 Python (standard library only), plain HTML, CSS and JavaScript, and Leaflet for the map.
 
 ## Presentation
-You can also view the project presentation here: [Boston Last Call presentation](PASTE-LINK-HERE)
+You can also view the project presentation here: [Boston Last Call presentation](https://github.com/hariniavula/boston-guide/blob/main/Boston_Last_Call_Presentation.pdf)
