@@ -2,8 +2,6 @@
 
 End-of-day food deals around Boston. Restaurants, grocery stores, cafes and bakeries list leftover food at a discount near closing time. Customers reserve it online and pay when they pick it up.
 
-Built by Harini Avula, Northeastern University.
-
 ## Built with Claude Code
 I'm building this whole project for my AI & Economics class with Claude Code, an AI agent that has helped me research places, write the code and style the site. This is my first time building a full product with an AI as a partner, and it has completely changed how I think about what one person can create.
 
