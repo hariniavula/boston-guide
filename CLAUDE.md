@@ -52,6 +52,8 @@ public/style.css      ← shared theme: brick red (actions), green (grocery acce
 public/logo.svg       ← app logo (bag + clock + leaf), also the favicon
 public/img/*.svg      ← placeholder food illustrations used by some demo deals
 .vscode/launch.json   ← "Run Boston Guide" (F5 in VS Code)
+docs/demo-video/      ← demo video (MP4) + record_demo.py (headless Chrome over a pipe, stdlib), encode.swift
+                        (AVFoundation MP4), prep_recording.py (backup/reseed/--restore), DEMO_SCRIPT.md
 ```
 Run: `python3 server.py` → http://localhost:8000
 
@@ -155,7 +157,11 @@ Places added by a user get `"added_by": "<username>"` and `"verified": false`.
 **Files this adds:** `data/users.json` (gitignored), with auth code in server.py (or a new `auth.py` if
 server.py gets long), plus the dialog and profile markup in index.html and the logic in app.js.
 
-## Current Status (2026-10-29)
+## Current Status (2026-11-20)
+- Demo video made (docs/demo-video/boston-last-call-demo.mp4, ~4 min): owner signs up as Farmer Horse Coffee
+  (user chose the real name; on-screen disclaimer), lists 2 muffins; customer reserves both, cancels one, other is
+  picked up. A 1:45 cut (boston-last-call-demo-short.mp4: store first, no filters or title slides, longer cancel scene) comes from `record_demo.py --short`; `--no-captions` makes the caption-free copy (…-short-nocaptions.mp4). Re-record: see DEMO_SCRIPT.md. Note: a customer's My pickups only shows
+  "Picked up" after a page reload (no polling for customers).
 - Boston Last Call: cafe and bakery merged into one type; green grocery-style list (category chips, hero
   banner, rounded product cards with discount pills) with maroon kept for buttons; logo in the header and
   the sign-in dialog; role cards with icons on sign-up; header "City guide" link removed (page still works).
